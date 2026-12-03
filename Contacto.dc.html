@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site-mix.css">
+<link rel="stylesheet" href="./p-interior-n.css">
+</helmet>
+
+<div data-screen-label="DSL — Contacto">
+
+  <dc-import name="Nav" active="" hint-size="100%,90px"></dc-import>
+
+  <!-- PORTADA: titular y contacto directo -->
+  <header class="nm con-hero" data-mod="hero">
+    <div class="container con-hero__grid">
+      <div class="stack">
+        <h1>Hablemos de tu carta.</h1>
+        <p class="lead">Elige el motivo y te respondemos en menos de 24&nbsp;h laborables.</p>
+      </div>
+      <dl class="con-direct">
+        <div><dt>Escríbenos</dt><dd><a href="mailto:operaciones@dslspain.com">operaciones@dslspain.com</a></dd></div>
+        <div><dt>Llámanos</dt><dd><a href="tel:+34690199003">+34 690 19 90 03</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <!-- FORMULARIO: tres motivos y el formulario de cada uno -->
+  <section class="nm section section--soft" data-mod="form" aria-labelledby="t-form">
+    <div class="container">
+      <h2 id="t-form" class="con-form__title">¿Qué necesitas?</h2>
+      <div class="con-flows" role="group" aria-label="Motivo del contacto">
+        <sc-for list="{{ flows }}" as="fl" hint-placeholder-count="3">
+          <button type="button" class="con-flow" aria-pressed="{{ fl.on }}" onClick="{{ fl.select }}">
+            <span class="con-flow__label">{{ fl.label }}</span>
+            <span class="con-flow__sub">{{ fl.sub }}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div class="con-card">
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div class="con-sent" role="status">
+            <svg class="con-sent__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Recibido. Gracias.</h3>
+            <p>{{ sentMsg }}</p>
+            <button type="button" class="btn btn--ghost" onClick="{{ reset }}">Enviar otra solicitud</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submit }}">
+            <p class="con-card__hint">{{ flowHint }}</p>
+            <div class="con-fields">
+              <sc-for list="{{ fields }}" as="f" hint-placeholder-count="6">
+                <div class="{{ f.cls }}">
+                  <label for="{{ f.id }}">{{ f.label }}</label>
+                  <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}">
+                    <select id="{{ f.id }}" value="{{ f.value }}" onChange="{{ f.onChange }}">
+                      <option value="">Selecciona…</option>
+                      <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+                    </select>
+                  </sc-if>
+                  <sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}">
+                    <textarea id="{{ f.id }}" value="{{ f.value }}" onChange="{{ f.onChange }}" rows="3" placeholder="{{ f.ph }}"></textarea>
+                  </sc-if>
+                  <sc-if value="{{ f.isInput }}" hint-placeholder-val="{{ true }}">
+                    <input id="{{ f.id }}" type="{{ f.type }}" value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="{{ f.ph }}">
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <input type="text" name="_honey" class="con-hp" hidden autocomplete="off">
+            <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+              <p class="con-error" role="alert">{{ errorMsg }}</p>
+            </sc-if>
+            <div class="con-card__foot">
+              <button type="submit" class="btn">{{ submitLabel }}</button>
+              <p>Tus datos se envían a {{ flowEmail }} y no se comparten con terceros. Consulta la <a href="Legal.dc.html#privacidad">política de privacidad</a>.</p>
+            </div>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+  <dc-import name="CookieBanner" hint-size="100%,0"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { flow: 'muestras', sent: false, sending: false, error: '', form: {} };
+
+  // Llegada desde el mapa de Distribución: ?motivo=comercial|distribuidor&provincia=…&ccaa=…
+  componentDidMount() {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const motivo = q.get('motivo'), prov = q.get('provincia') || '', ccaa = q.get('ccaa') || '';
+      const zona = this.ccaa().includes(ccaa) ? ccaa : '';
+      if (motivo === 'comercial') {
+        this.setState({ flow: 'comercial', form: { ccaa: zona, mensaje: prov ? 'Quiero comprar DSL en ' + prov + '. ¿Me ponéis en contacto con vuestro distribuidor?' : '' } });
+      } else if (motivo === 'distribuidor') {
+        this.setState({ flow: 'distribuidor', form: { zona } });
+      }
+    } catch (e) { /* sin parámetros: formulario por defecto */ }
+  }
+
+  ccaa() {
+    return ['Andalucía', 'Aragón', 'Asturias', 'Baleares', 'Canarias', 'Cantabria', 'Castilla-La Mancha', 'Castilla y León', 'Cataluña', 'C. Valenciana', 'Extremadura', 'Galicia', 'La Rioja', 'Madrid', 'Murcia', 'Navarra', 'País Vasco', 'Ceuta', 'Melilla'];
+  }
+
+  // Envío real: FormSubmit reenvía cada solicitud a operaciones@dslspain.com
+  async send(flow, formEl) {
+    if (this.state.sending) return;
+    // Se lee lo escrito en pantalla en el momento de enviar (el estado puede ir un paso por detrás)
+    const v = { ...this.state.form };
+    flow.fields.forEach((f) => {
+      const el = document.getElementById('f-' + flow.id + '-' + f.key);
+      if (el && typeof el.value === 'string') v[f.key] = el.value;
+    });
+    const hp = document.querySelector('.con-card input[name="_honey"]');
+    const honey = hp ? hp.value : '';
+    if (honey) { this.setState({ sent: true }); return; }
+    if (!(v.nombre || '').trim()) { this.setState({ error: 'Escribe tu nombre para que sepamos a quién responder.' }); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v.email || '').trim())) { this.setState({ error: 'Revisa el email: lo necesitamos para responderte.' }); return; }
+    const body = {
+      _subject: 'Web DSL · ' + flow.label + (v.empresa ? ' · ' + v.empresa : ''),
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: v.email.trim(),
+      Motivo: flow.label,
+    };
+    flow.fields.forEach((f) => { body[f.label] = (v[f.key] || '').trim() || '—'; });
+    this.setState({ sending: true, error: '' });
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/operaciones@dslspain.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'envío rechazado');
+      this.setState({ sending: false, sent: true });
+    } catch (err) {
+      this.setState({ sending: false, error: 'No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos a operaciones@dslspain.com.' });
+    }
+  }
+
+  renderVals() {
+    const s = this.state;
+    const flowDefs = [
+      { id: 'muestras', label: 'Solicitar muestras', sub: 'Pruébalo en tu cocina', email: 'operaciones@dslspain.com', hint: 'Cuéntanos tu negocio y te enviamos muestras', submit: 'Solicitar muestras', primary: true,
+        fields: [
+          { key: 'nombre', label: 'Nombre', type: 'text', ph: 'Tu nombre' },
+          { key: 'empresa', label: 'Empresa', type: 'text', ph: 'Nombre del negocio' },
+          { key: 'telefono', label: 'Teléfono', type: 'tel', ph: '+34 …' },
+          { key: 'email', label: 'Email', type: 'email', ph: 'tu@correo.com' },
+          { key: 'tipo', label: 'Tipo de negocio', kind: 'select', options: ['Restaurante', 'Grupo de restauración', 'Hotel', 'Catering'], full: true },
+          { key: 'mensaje', label: 'Mensaje (opcional)', kind: 'area', ph: '¿Qué fórmulas te interesan?', full: true },
+        ] },
+      { id: 'comercial', label: 'Contacto comercial', sub: 'Habla con un comercial', email: 'operaciones@dslspain.com', hint: 'Te pondremos en contacto con un comercial', submit: 'Enviar consulta', primary: false,
+        fields: [
+          { key: 'nombre', label: 'Nombre', type: 'text', ph: 'Tu nombre' },
+          { key: 'empresa', label: 'Empresa', type: 'text', ph: 'Nombre del negocio' },
+          { key: 'cargo', label: 'Cargo', type: 'text', ph: 'Tu cargo' },
+          { key: 'telefono', label: 'Teléfono', type: 'tel', ph: '+34 …' },
+          { key: 'email', label: 'Email', type: 'email', ph: 'tu@correo.com' },
+          { key: 'ccaa', label: 'Comunidad autónoma', kind: 'select', options: this.ccaa() },
+          { key: 'mensaje', label: 'Mensaje', kind: 'area', ph: 'Cuéntanos qué necesitas', full: true },
+        ] },
+      { id: 'distribuidor', label: 'Quiero ser distribuidor', sub: 'Únete a la red DSL', email: 'operaciones@dslspain.com', hint: 'Únete a nuestra red de distribución', submit: 'Quiero distribuir', primary: true,
+        fields: [
+          { key: 'nombre', label: 'Nombre', type: 'text', ph: 'Tu nombre' },
+          { key: 'empresa', label: 'Empresa', type: 'text', ph: 'Razón social' },
+          { key: 'nif', label: 'NIF / CIF', type: 'text', ph: 'NIF / CIF' },
+          { key: 'zona', label: 'Zona de distribución', kind: 'select', options: this.ccaa() },
+          { key: 'volumen', label: 'Volumen aproximado', kind: 'select', options: ['< 500 uds/mes', '500 – 2.000 uds/mes', '2.000 – 5.000 uds/mes', '> 5.000 uds/mes'] },
+          { key: 'telefono', label: 'Teléfono', type: 'tel', ph: '+34 …' },
+          { key: 'email', label: 'Email', type: 'email', ph: 'tu@correo.com' },
+        ] },
+    ];
+
+    const flows = flowDefs.map((f) => ({ id: f.id, label: f.label, sub: f.sub, on: s.flow === f.id ? 'true' : 'false', select: () => this.setState({ flow: f.id, sent: false, error: '' }) }));
+
+    const current = flowDefs.find((f) => f.id === s.flow) || flowDefs[0];
+    const fields = current.fields.map((f) => ({
+      ...f,
+      isSelect: f.kind === 'select', isArea: f.kind === 'area', isInput: !f.kind,
+      type: f.type || 'text', ph: f.ph || '', value: s.form[f.key] || '',
+      id: 'f-' + current.id + '-' + f.key, cls: 'field' + (f.full ? ' con-full' : ''),
+      onChange: (e) => this.setState({ form: { ...this.state.form, [f.key]: e.target.value } }),
+    }));
+
+    return {
+      flows, fields,
+      sent: s.sent, showForm: !s.sent,
+      flowHint: current.hint, flowEmail: current.email,
+      submitLabel: s.sending ? 'Enviando…' : current.submit,
+      hasError: !!s.error, errorMsg: s.error,
+      sentMsg: `Hemos dirigido tu solicitud a ${current.email}. Te respondemos en menos de 24 h laborables.`,
+      submit: (e) => { e.preventDefault(); this.send(current, e.target); },
+      reset: () => this.setState({ sent: false, error: '', form: {} }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site-mix.css">
+<link rel="stylesheet" href="./p-interior-n.css">
+</helmet>
+
+<div data-screen-label="DSL — Quiénes somos">
+
+  <dc-import name="Nav" active="" hint-size="100%,90px"></dc-import>
+
+  <!-- PORTADA -->
+  <header class="nm int-hero" data-mod="hero">
+    <div class="container int-hero__grid">
+      <div class="stack">
+        <h1>El laboratorio detrás de cada fórmula.</h1>
+        <p class="lead">Gastronomía, pastelería y negocio de hostelería, puestos en forma de producto.</p>
+        <div class="actions">
+          <a class="btn" href="Contacto.dc.html">Pedir muestras</a>
+          <a class="btn btn--ghost" href="#trayectoria">Nuestra trayectoria</a>
+        </div>
+      </div>
+      <figure class="qun-hero__media"><img src="assets/portada-2.jpg" alt="Postres de Dessert Solution Lab vistos desde arriba"></figure>
+    </div>
+  </header>
+
+  <!-- ORIGEN: la tesis y los tres problemas que resolvemos -->
+  <section class="nm section section--soft" data-mod="origen" aria-labelledby="t-origen">
+    <div class="container qun-origen">
+      <h2 id="t-origen" class="qun-statement">No vendemos postres. Diseñamos soluciones.</h2>
+      <div class="stack">
+        <p>Tratamos cada referencia como una fórmula: ingredientes de primera, proceso medido y un resultado que se repite, plato tras plato, temporada tras temporada. Antes de pensar en la receta, pensamos en el escandallo, en la ejecución en sala y en la merma.</p>
+        <p class="qun-problems__head">Nacimos para resolver el postre que</p>
+        <ul class="qun-problems">
+          <li>no rota,</li>
+          <li>no deja margen</li>
+          <li>o depende de un pastelero por turno.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAYECTORIA: tres áreas con huecos por completar -->
+  <section id="trayectoria" class="nm section" data-mod="trayectoria" aria-labelledby="t-tray">
+    <div class="container">
+      <div class="qun-tray__head">
+        <h2 id="t-tray" class="h-section">No empezamos de cero.</h2>
+        <div class="stack-sm">
+          <p>DSL nace de más de una década de experiencia en restauración, gestión hostelera y desarrollo de producto, y de cinco años dedicados a la elaboración y perfeccionamiento de nuestras tartas de queso.</p>
+          <p>Hemos convertido ese conocimiento en soluciones que combinan <strong>calidad gastronómica, eficiencia operativa y rentabilidad</strong>.</p>
+        </div>
+      </div>
+      <ol class="qun-areas">
+        <li>
+          <span class="qun-areas__num">01</span>
+          <h3>Gastronomía y restauración</h3>
+          <p>Conocemos la sala y la cocina desde dentro: cómo se monta un pase, qué aguanta un servicio y por qué el postre suele ser el plato que menos se cuida.</p>
+        </li>
+        <li>
+          <span class="qun-areas__num">02</span>
+          <h3>Pastelería y obrador</h3>
+          <p>Técnica de pastelería aplicada a producción: fórmulas estables, congelación que no castiga la textura y un resultado que se repite lote tras lote.</p>
+        </li>
+        <li>
+          <span class="qun-areas__num">03</span>
+          <h3>Desarrollo de negocio</h3>
+          <p>Escandallos, rotación, márgenes y logística. Antes de diseñar postres hemos tenido que hacerlos rentables para otros.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- OBRADOR × INDUSTRIA: panel salvia con cifras -->
+  <section class="nm int-panel int-panel--sage" data-mod="obrador" aria-labelledby="t-prod">
+    <div class="container qun-prod">
+      <div class="stack">
+        <h2 id="t-prod" class="h-section">Saber de obrador, capacidad industrial.</h2>
+        <p>Llevamos la técnica de la alta pastelería de obrador a una producción a escala industrial, sin perder por el camino lo que hace bueno un postre.</p>
+      </div>
+      <dl class="qun-figs">
+        <div><dt>fórmulas en catálogo</dt><dd>6</dd></div>
+        <div><dt>sabores Cheesin</dt><dd>4</dd></div>
+        <div><dt>uds por palet</dt><dd>192</dd></div>
+        <div><dt>cadena de frío</dt><dd>−18 °C</dd></div>
+      </dl>
+      <p><strong>38 distribuidores.</strong> Presencia en España, Portugal y Suiza.</p>
+    </div>
+  </section>
+
+  <!-- VALORES: tres compromisos en filas -->
+  <section class="nm section" data-mod="valores" aria-labelledby="t-valores">
+    <div class="container">
+      <h2 id="t-valores" class="h-section">Tres compromisos con tu carta.</h2>
+      <ol class="qun-rows">
+        <li><h3>Rentabilidad real</h3><p>Cada fórmula nace con su escandallo. El margen es un dato de partida, no una sorpresa.</p></li>
+        <li><h3>Ejecución mínima</h3><p>Del congelador al plato en minutos, sin obrador ni dependencia de un pastelero por turno.</p></li>
+        <li><h3>Constancia absoluta</h3><p>El mismo producto en enero y en agosto. La regularidad que sostiene una carta.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- EQUIPO: huecos para retratos -->
+  <section class="nm section section--soft" data-mod="equipo" aria-labelledby="t-equipo">
+    <div class="container qun-equipo">
+      <div class="stack">
+        <h2 id="t-equipo" class="h-section">Personas que entienden de hostelería, no solo de pastelería.</h2>
+        <p class="qun-equipo__lead">Nuestra amplia experiencia en la gestión y operativa de negocios de restauración, así como en cocina y desarrollo gastronómico, nos permite abordar cada producto desde una perspectiva integral.</p>
+      </div>
+      <div class="qun-equipo__retos">
+        <p class="qun-problems__head">Entendemos los retos del día a día de la hostelería:</p>
+        <ul class="qun-retos">
+          <li>el control de costes,</li>
+          <li>la gestión de las mermas,</li>
+          <li>la optimización de los recursos,</li>
+          <li>la simplificación de los procesos</li>
+          <li>y la necesidad de ofrecer una calidad constante al cliente final.</li>
+        </ul>
+      </div>
+      <p class="qun-equipo__close">Por eso, nuestros desarrollos no persiguen únicamente la excelencia gastronómica, sino que están concebidos para convertirse en <em>soluciones reales de negocio, facilitando la operativa y contribuyendo a mejorar la rentabilidad de nuestros clientes.</em></p>
+    </div>
+  </section>
+
+  <!-- LLAMADA FINAL -->
+  <section class="nm section int-cta" data-mod="cta" aria-labelledby="t-cta">
+    <div class="container">
+      <div class="int-cta__panel">
+        <div class="stack">
+          <h2 id="t-cta">¿Te lo enseñamos en tu cocina?</h2>
+          <p>Pide muestras o cuéntanos tu zona si quieres distribuir DSL.</p>
+          <div class="actions">
+            <a class="btn btn--gold" href="Contacto.dc.html">Pedir muestras</a>
+            <a class="btn btn--on-dark" href="Distribucion.dc.html">Ser distribuidor</a>
+          </div>
+        </div>
+        <div class="int-cta__plates" aria-hidden="true">
+          <img src="assets/banda-manzana-card.jpg" alt="">
+          <img src="assets/torrija-clasica-card.jpg" alt="">
+          <img src="assets/fundadora-porcion-card.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+  <dc-import name="CookieBanner" hint-size="100%,0"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* Hallmark · Cheesin, propuesta modular · genre: editorial · theme: brand (noche y oro de Cheesin) · signature: el arco de la portada y el selector de las cuatro tartas · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, el mundo Cheesin ya existe, la novedad está en el arco y en el selector con ficha completa */
+/* Hallmark · waive 38ii · los h1/h2 de Cheesin van en cursiva entera, sin palabras romanas alrededor · voz tipográfica de la submarca Cheesin, como en la web anterior */
+/* Hallmark · waive 23 · el oro llena botones y el panel final · el oro es el campo de marca de Cheesin, no una señal */
+
+html, body { overflow-x: clip; }
+body { background: var(--color-night); }
+
+.chn { color: var(--color-night-muted); --color-focus: var(--color-gold); }
+.chn h1, .chn h2 { font-family: var(--font-display); font-style: italic; font-weight: 700; color: var(--color-gold-deep); letter-spacing: -0.02em; line-height: 0.98; overflow-wrap: break-word; min-width: 0; }
+.chn h3 { color: var(--color-night-ink); }
+.chn .lead { font-size: var(--text-lead); color: var(--color-night-muted); max-width: 34ch; }
+
+/* ── Portada: el arco ───────────────────────────────────────────── */
+.chn-hero { padding: calc(var(--nav-h) + var(--space-xl)) 0 var(--space-2xl); }
+.chn-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3xl); align-items: center; }
+.chn-hero h1 { font-size: var(--text-display); max-width: 11ch; }
+.chn-hero .stack { align-content: center; }
+.chn-hero__logo { width: 120px; height: auto; }
+.chn-arch { margin: 0; display: grid; gap: var(--space-lg); justify-items: center; }
+.chn-arch__img { width: min(100%, 460px); aspect-ratio: 4 / 5; border-radius: 999px 999px var(--radius-media) var(--radius-media); overflow: hidden; background: var(--color-night-3); box-shadow: var(--shadow-float); }
+.chn-arch__img img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 57.5rem) {
+  .chn-hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .chn-arch__img { width: min(100%, 340px); }
+}
+
+/* ── Manifiesto con origen de cada ingrediente ──────────────────── */
+.chn-panel { background: var(--color-night-2); border-radius: var(--radius-panel); margin-inline: var(--space-sm); padding-block: var(--section-gap-s); }
+.chn-manifest__quote { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 2.6vw + 0.8rem, 3.25rem); line-height: 1.18; color: var(--color-night-ink); max-width: 24ch; text-wrap: balance; }
+.chn-origins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin: var(--space-2xl) 0 0; }
+.chn-origins div { border-top: 2px solid var(--color-gold-deep); padding-top: var(--space-md); display: grid; gap: var(--space-2xs); }
+.chn-origins dt { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--text-title); color: var(--color-gold); }
+.chn-origins dd { margin: 0; font-size: var(--text-sm); }
+@media (max-width: 57.5rem) { .chn-origins { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); } .chn-panel { margin-inline: var(--space-xs); } }
+
+/* ── Las cuatro tartas: selector + ficha ────────────────────────── */
+.chn-tartas { scroll-margin-top: 90px; }
+.chn-tartas h2 { font-size: var(--text-section); max-width: 16ch; }
+.chn-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-xl) 0 var(--space-xl); }
+.chn-tab {
+  display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg) 0 var(--space-xs);
+  border-radius: var(--radius-pill); border: 1.5px solid var(--color-night-rule); background: transparent; color: var(--color-night-ink);
+  font: 600 var(--text-md) / 1 var(--font-body); cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.chn-tab:hover { border-color: var(--color-gold); }
+.chn-tab:active { transform: scale(0.98); }
+.chn-tab:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.chn-tab[aria-selected="true"] { background: var(--color-gold-deep); border-color: var(--color-gold-deep); color: var(--color-gold-ink); }
+.chn-tab .swatch { width: 30px; height: 30px; }
+
+.chn-ficha { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
+.chn-ficha__media { position: relative; }
+.chn-ficha__main { aspect-ratio: 4 / 5; border-radius: var(--radius-media); overflow: hidden; background: var(--color-night-3); }
+.chn-ficha__main img { width: 100%; height: 100%; object-fit: cover; }
+.chn-ficha__whole { position: absolute; right: calc(var(--space-xl) * -1); bottom: var(--space-xl); width: 38%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 6px solid var(--color-night); background: var(--color-night-3); }
+.chn-ficha__whole img { width: 100%; height: 100%; object-fit: cover; }
+.chn-ficha__body { display: grid; gap: var(--space-lg); justify-items: start; }
+.chn-ficha h3 { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: var(--text-display-s); line-height: 1; color: var(--color-gold-deep); }
+.chn-ficha__sub { font-size: var(--text-lead); color: var(--color-night-ink); }
+.chn-ficha__ing { display: grid; gap: var(--space-2xs); margin: 0; }
+.chn-ficha__ing dt { font-size: var(--text-sm); }
+.chn-ficha__ing dd { margin: 0; color: var(--color-night-ink); font-weight: 600; }
+.chn-notes { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; margin: 0; padding: 0; }
+.chn-notes li { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); border: 1px solid var(--color-night-rule); font-size: var(--text-sm); color: var(--color-night-ink); }
+@media (max-width: 57.5rem) {
+  .chn-ficha { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .chn-ficha__whole { right: var(--space-md); bottom: calc(var(--space-xl) * -1); width: 34%; }
+}
+
+/* ── Formatos: tabla comparada ──────────────────────────────────── */
+.chn-formatos h2 { font-size: var(--text-section); max-width: 16ch; }
+.chn-table-wrap { margin-top: var(--space-2xl); overflow-x: auto; }
+.chn-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: var(--text-md); }
+.chn-table th, .chn-table td { text-align: left; padding: var(--space-md) var(--space-md); border-bottom: 1px solid var(--color-night-rule); vertical-align: top; }
+.chn-table thead th { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: var(--text-2xl); color: var(--color-gold-deep); border-bottom: 2px solid var(--color-gold-deep); }
+.chn-table tbody th { font-weight: 500; font-size: var(--text-sm); color: var(--color-night-muted); width: 22%; }
+.chn-table td { color: var(--color-night-ink); font-weight: 500; }
+.chn-table tr:last-child td { font-weight: 400; color: var(--color-night-muted); font-size: var(--text-sm); }
+.chn-formatos__note { margin-top: var(--space-lg); font-size: var(--text-sm); }
+
+/* ── Llamada final: panel de oro ────────────────────────────────── */
+.chn-cta__panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: center; background: var(--color-gold-deep); color: var(--color-gold-ink); border-radius: var(--radius-panel); padding: var(--space-2xl); --color-focus: var(--color-night); }
+.chn-cta__img { aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--color-night-3); }
+.chn-cta__img img { width: 100%; height: 100%; object-fit: cover; }
+.chn-cta h2 { color: var(--color-night); font-size: var(--text-display-s); max-width: 11ch; }
+.chn-cta p { color: var(--color-gold-ink); font-size: var(--text-lead); max-width: 34ch; }
+.btn--night { --btn-bg: var(--color-night); --btn-fg: var(--color-gold); --btn-bg-hover: var(--color-night-3); }
+.btn--line-dark { --btn-bg: transparent; --btn-fg: var(--color-night); --btn-bg-hover: var(--color-night); --btn-border: var(--color-night); }
+.btn--line-dark:hover { color: var(--color-gold); }
+@media (max-width: 57.5rem) { .chn-cta__panel { grid-template-columns: minmax(0, 1fr); padding: var(--space-xl); gap: var(--space-xl); } .chn-cta__img { width: min(100%, 320px); } }
+@media (max-width: 40rem) {
+  .chn-table { min-width: 0; font-size: var(--text-sm); table-layout: fixed; }
+  .chn-table thead td:first-child { width: 26%; }
+  .chn-table th, .chn-table td { padding: var(--space-sm) var(--space-xs); }
+  .chn-table thead th { font-size: var(--text-lg); }
+  .chn-table tbody th { width: auto; font-size: var(--text-xs); }
+  .chn-table tr:last-child td { font-size: var(--text-xs); }
+}

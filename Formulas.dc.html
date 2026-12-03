@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site-mix.css">
+<link rel="stylesheet" href="./p-formulas-n.css">
+<style>
+  :root{--cream:#FDEAC4;--cream-soft:#FDFAF0;--green:#506251;--green-dark:#3A4A3B;--ink:#1F2A1C;--text:#4A5444;--gold:#E8C547;--line:#E7D9B6;--label:#636B4C;--night:#11130E;--night-2:#1A1C16;--gold-deep:#D4AF37;--paper:#FAF7F0;--muted:#B7BBA6;--on-green:#C9D3B0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{color:#2A3326;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--green);color:var(--cream)}
+  @keyframes bubRise{0%{transform:translateY(40px);opacity:0}14%{opacity:.6}86%{opacity:.6}100%{transform:translateY(-160px);opacity:0}}
+  @keyframes rvUp{from{transform:translateY(34px)}to{transform:none}}
+  @keyframes accIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .reveal{animation:rvUp .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 24%}
+  @media(max-width:920px){
+    [data-row]{grid-template-columns:1fr!important}
+    [data-row-img]{order:-1!important;min-height:300px!important}
+    [data-specs]{grid-template-columns:1fr 1fr!important}
+  }
+  @media(max-width:719px){br.lb{display:none}}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important}}
+</style>
+</helmet>
+
+<div data-screen-label="DSL — Fórmulas">
+
+  <dc-import name="Nav" active="formulas" hint-size="100%,90px"></dc-import>
+
+  <!-- PORTADA con índice de las seis -->
+  <header class="nm fon-hero" data-mod="hero">
+    <div class="container">
+      <div class="stack">
+        <h1>Las fórmulas del laboratorio.</h1>
+        <p class="lead">Seis referencias para rotar, servir en minutos y dejar margen.</p>
+      </div>
+      <ul class="fon-index" aria-label="Las seis fórmulas">
+        <sc-for list="{{ index }}" as="x" hint-placeholder-count="6">
+          <li><a href="{{ x.href }}"><span class="fon-index__img"><img src="{{ x.thumb }}" alt=""></span>{{ x.short }}</a></li>
+        </sc-for>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ROWS -->
+  <section data-mod="fichas" aria-label="Fichas de las fórmulas" style="padding:0 clamp(20px,5vw,72px) clamp(64px,8vw,120px)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3vw,36px)">
+      <sc-for list="{{ formulas }}" as="f" hint-placeholder-count="6">
+        <div id="{{ f.id }}" class="reveal" style="background:{{ f.bg }};border:1px solid {{ f.border }};border-radius:40px;overflow:hidden;scroll-margin-top:110px">
+          <div style="display:grid;grid-template-columns:{{ f.cols }};min-height:340px" data-row>
+            <div style="padding:clamp(30px,3.4vw,56px);display:flex;flex-direction:column;justify-content:center">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--label)">{{ f.num }}</span>
+                <span style="font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);background:#EADFC2;padding:5px 12px;border-radius:999px">{{ f.tag }}</span>
+              </div>
+              <h2 style="font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(26px,3vw,40px);line-height:1.05;color:var(--ink);margin-top:16px">{{ f.name }}</h2>
+              <p style="font-size:15.5px;line-height:1.6;color:var(--text);margin-top:14px;max-width:36em">{{ f.desc }}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
+                <sc-for list="{{ f.apps }}" as="a" hint-placeholder-count="3">
+                  <span style="font-size:13px;color:var(--green);border:1px solid #CFC09A;padding:7px 14px;border-radius:999px">{{ a }}</span>
+                </sc-for>
+              </div>
+
+              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:24px;padding-top:24px;border-top:1px dashed #CFC09A;animation:accIn .35s ease both">
+                  <p style="font-size:14.5px;line-height:1.65;color:var(--text);max-width:38em">{{ f.detail }}</p>
+                  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px" data-specs>
+                    <sc-for list="{{ f.specs }}" as="s" hint-placeholder-count="4">
+                      <div style="background:rgba(80,98,81,.07);border-radius:18px;padding:16px">
+                        <div style="font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#545B3E">{{ s.k }}</div>
+                        <div style="font-size:16px;font-weight:600;color:var(--ink);margin-top:6px">{{ s.v }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <a href="Contacto.dc.html" style="display:inline-block;margin-top:22px;font-size:15.5px;font-weight:600;color:var(--cream);background:var(--green);padding:17px 34px;border-radius:999px;text-decoration:none;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease" style-hover="background:var(--green-dark)">Solicitar muestra de esta fórmula</a>
+                </div>
+              </sc-if>
+
+              <div style="margin-top:22px;align-self:flex-start;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+                <button onClick="{{ f.toggle }}" style="display:inline-flex;align-items:center;gap:10px;background:none;border:1.5px solid var(--green);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:15.5px;font-weight:600;color:var(--ink);padding:17px 34px;border-radius:999px;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease" style-hover="background:var(--green);color:var(--cream)">{{ f.cta }}</button>
+                <sc-if value="{{ f.isBrand }}" hint-placeholder-val="{{ false }}">
+                  <a href="Cheesin.dc.html" style="display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:600;color:var(--gold);background:var(--ink);padding:17px 34px;border-radius:999px;text-decoration:none;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease" style-hover="background:var(--night)">Ver el universo <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700">Cheesin</em></a>
+                </sc-if>
+              </div>
+            </div>
+            <div data-row-img style="position:relative;overflow:hidden;min-height:340px">
+              <sc-if value="{{ f.isCarousel }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ f.slides }}" as="sl" hint-placeholder-count="4">
+                  <img src="{{ sl.img }}" alt="{{ sl.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{ sl.op }};transition:opacity 1s ease">
+                </sc-for>
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,19,14,.36) 0%,rgba(17,19,14,0) 30%,rgba(17,19,14,0) 60%,rgba(17,19,14,.5) 100%)"></div>
+                <!-- etiqueta de sabor -->
+                <div style="position:absolute;left:18px;top:18px;display:inline-flex;align-items:center;gap:9px;background:rgba(17,19,14,.72);backdrop-filter:blur(6px);border:1px solid rgba(212,175,55,.4);padding:9px 16px;border-radius:999px;white-space:nowrap">
+                  <span style="width:9px;height:9px;border-radius:50%;background:{{ f.curColor }}"></span>
+                  <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:16px;color:var(--gold)">{{ f.curFlavor }}</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-green)">{{ f.curTagline }}</span>
+                </div>
+                <!-- puntos -->
+                <div style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px">
+                  <sc-for list="{{ f.dots }}" as="d" hint-placeholder-count="4">
+                    <button onClick="{{ d.on }}" aria-label="{{ d.name }}" style="{{ d.style }}"></button>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ f.isSingle }}" hint-placeholder-val="{{ true }}">
+                <img src="{{ f.img }}" alt="{{ f.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease" style-hover="transform:scale(1.05)">
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- LLAMADA FINAL: panel salvia -->
+  <section class="nm fon-cta" data-mod="cta" aria-labelledby="t-cata">
+    <div class="container" style="padding-bottom: var(--space-2xl)">
+      <div class="fon-cta__panel">
+        <div class="stack">
+          <h2 id="t-cata">¿Montamos una cata para tu carta?</h2>
+          <p>Te enviamos muestras de las fórmulas que encajen con tu negocio.</p>
+          <div class="actions">
+            <a class="btn btn--gold" href="Contacto.dc.html">Pedir muestras</a>
+            <a class="btn btn--on-sage" href="Cheesin.dc.html">Ver Cheesin</a>
+          </div>
+        </div>
+        <div class="fon-cta__img"><img src="assets/torrija-crema-2-card.jpg" alt="Torrija de brioche con crema inglesa"></div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+  <dc-import name="CookieBanner" hint-size="100%,0"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { expanded: 'cheesin', slide: 0 };
+  componentDidMount() {
+    this._ci = setInterval(() => this.setState((s) => ({ slide: (s.slide + 1) % 4 })), 3600);
+    // Si llegamos con #<fórmula> desde la home: desplegar esa ficha y hacer scroll a ella
+    const ids = ['cheesin', 'milhojas', 'tatin', 'torrija', 'banda', 'torrija-clasica'];
+    this._hc = () => {
+      const h = decodeURIComponent((location.hash || '').slice(1));
+      if (ids.includes(h)) this.setState({ expanded: h });
+    };
+    window.addEventListener('hashchange', this._hc);
+    const id = decodeURIComponent((location.hash || '').slice(1));
+    if (ids.includes(id)) {
+      this.setState({ expanded: id });
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 160);
+    }
+  }
+  componentWillUnmount() {
+    clearInterval(this._ci);
+    window.removeEventListener('hashchange', this._hc);
+  }
+  renderVals() {
+    const exp = this.state.expanded;
+    const si = this.state.slide;
+    const cheesinFlavors = [
+      { name: 'La Fundadora', tagline: 'La de siempre', color: '#C8A87A', img: 'assets/cheesin-porcion.jpg' },
+      { name: 'La Dulzona', tagline: 'Chocolate blanco', color: '#E7CF92', img: 'assets/dulzona-porcion-card.jpg' },
+      { name: 'La Pistachona', tagline: 'Pistacho natural', color: '#8FA567', img: 'assets/pistachona-porcion.jpg' },
+      { name: 'La Argentina', tagline: 'Dulce de leche', color: '#B07E52', img: 'assets/argentina-porcion-card.jpg' },
+    ];
+    const cheesinSlides = cheesinFlavors.map((f, i) => ({ ...f, op: i === si ? 1 : 0 }));
+    const cheesinDots = cheesinFlavors.map((f, i) => ({
+      name: f.name,
+      on: () => this.setState({ slide: i }),
+      style: `width:${i === si ? '26px' : '9px'};height:9px;border-radius:999px;cursor:pointer;border:none;padding:0;transition:all .3s ease;background:${i === si ? 'var(--gold-deep)' : 'rgba(253,234,196,.5)'}`,
+    }));
+    const cheesinCur = cheesinFlavors[si];
+    const base = [
+      { id: 'cheesin', num: '01', tag: 'Marca estrella', name: 'Cheesin · Tarta de queso quinta gama', desc: 'Cuatro variedades de tarta de queso premium. Nuestra marca propia, con textura impecable y rendimiento constante.', apps: ['4 sabores', 'Marca propia', 'Alta rotación'], img: 'assets/cheesin-porcion.jpg', detail: 'La Fundadora, La Dulzona, La Pistachona y La Argentina. Tarta de queso horneada con precisión para una textura cremosa que aguanta sala. Descubre el universo completo en la sección Cheesin.', specs: [ { k: 'Formatos', v: 'Grande · Midi · Mini' }, { k: 'Sabores', v: '4' }, { k: 'Conservación', v: '-18 °C' }, { k: 'Al plato', v: '< 5 min' } ] },
+      { id: 'milhojas', short: 'Milhojas', num: '02', tag: 'Postre de autor', name: 'Milhojas de hojaldre caramelizado', desc: 'Láminas finas de hojaldre caramelizado con crema pastelera de vainilla.', apps: ['Milhojas', 'Postre de autor', 'Emplatado'], img: 'assets/milhojas-card.jpg', detail: 'Crujiente fino y estable, pensado para montaje rápido en sala: solo emplatar y terminar. Ideal para postres de autor con identidad propia.', specs: [ { k: 'Formato', v: 'Lámina' }, { k: 'Uso', v: 'Emplatado' }, { k: 'Conservación', v: '-18 °C' }, { k: 'Al plato', v: '< 4 min' } ] },
+      { id: 'tatin', short: 'Tatin de manzana', num: '03', tag: 'Gastronómico', name: 'Tatin de manzana con cookie de chocolate', desc: 'Manzana confitada, base de cookie de chocolate y crema de vainilla Tahití.', apps: ['Gastronómica', 'Individual', 'Autor'], img: 'assets/tatin-card.jpg', detail: 'Para restauración gastronómica. Combina manzana confitada, cookie de chocolate y crema de vainilla Tahití en un montaje individual de impacto.', specs: [ { k: 'Formato', v: 'Individual' }, { k: 'Porciones', v: '1' }, { k: 'Conservación', v: '-18 °C' }, { k: 'Al plato', v: '< 6 min' } ] },
+      { id: 'torrija', short: 'Torrija de brioche', num: '04', tag: 'Premium', name: 'Torrija de brioche con crema inglesa', desc: 'Brioche empapado, caramelizado en superficie, con baño de crema inglesa.', apps: ['Premium', 'Hoteles', 'Catering'], img: 'assets/torrija-crema-card.jpg', detail: 'Carta de postres premium para hoteles y catering. Superficie caramelizable al momento, interior jugoso y constante en cada servicio.', specs: [ { k: 'Formato', v: 'Porción' }, { k: 'Acabado', v: 'Caramelizable' }, { k: 'Conservación', v: '-18 °C' }, { k: 'Al plato', v: '< 5 min' } ] },
+      { id: 'banda', short: 'Banda de manzana', num: '05', tag: 'Vitrina', name: 'Banda de manzana de hojaldre', desc: 'Manzana laminada sobre hojaldre, glaseada y lista para cortar.', apps: ['Vitrina', 'Lista para servir', 'Cafetería'], img: 'assets/banda-manzana-card.jpg', detail: 'Pastelería de vitrina lista para cortar y servir. Rinde uniforme en porciones y aguanta exposición sin perder textura.', specs: [ { k: 'Formato', v: 'Banda' }, { k: 'Uso', v: 'Vitrina' }, { k: 'Conservación', v: '-18 °C' }, { k: 'Servicio', v: 'Inmediato' } ] },
+      { id: 'torrija-clasica', short: 'Torrija clásica', num: '06', tag: 'Temporada', name: 'Torrija clásica', desc: 'La torrija de siempre, caramelizable en superficie, ideal con helado.', apps: ['Caramelizable', 'Con helado', 'Menú del día'], img: 'assets/torrija-clasica-card.jpg', detail: 'Caramelizar en superficie y acompañar con helado. Formato versátil para carta de temporada y menús del día con tique alto.', specs: [ { k: 'Formato', v: 'Porción' }, { k: 'Acabado', v: 'Caramelizable' }, { k: 'Conservación', v: '-18 °C' }, { k: 'Al plato', v: '< 5 min' } ] },
+    ];
+    const formulas = base.map((f, i) => {
+      const even = i % 2 === 1;
+      const open = exp === f.id;
+      const isCarousel = f.id === 'cheesin';
+      return {
+        ...f,
+        open,
+        cta: open ? 'Cerrar' : 'Saber más',
+        toggle: () => this.setState({ expanded: this.state.expanded === f.id ? null : f.id }),
+        cols: even ? '1fr 1.05fr' : '1.05fr 1fr',
+        bg: i % 3 === 0 ? 'var(--cream-soft)' : '#FCE4B4',
+        border: 'var(--line)',
+        isCarousel,
+        isBrand: isCarousel,
+        isSingle: !isCarousel,
+        slides: isCarousel ? cheesinSlides : [],
+        dots: isCarousel ? cheesinDots : [],
+        curFlavor: isCarousel ? cheesinCur.name : '',
+        curTagline: isCarousel ? cheesinCur.tagline : '',
+        curColor: isCarousel ? cheesinCur.color : '#C8A87A',
+      };
+    });
+    const index = base.map((f) => ({ href: '#' + f.id, short: f.id === 'cheesin' ? 'Cheesin' : (f.short || f.name), thumb: f.img }));
+    return { formulas, index };
+  }
+}
+</script>
+</body>
+</html>

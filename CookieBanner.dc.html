@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  :root{--cream:#FDEAC4;--cream-soft:#FDFAF0;--green:#506251;--green-dark:#3A4A3B;--ink:#1F2A1C;--text:#4A5444;--gold:#E8C547;--line:#E7D9B6;--label:#636B4C;--night:#11130E;--night-2:#1A1C16;--gold-deep:#D4AF37;--paper:#FAF7F0;--muted:#B7BBA6;--on-green:#C9D3B0}
+  @keyframes ckIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @media(max-width:620px){[data-ckbar]{flex-direction:column!important;align-items:stretch!important;text-align:center}[data-ckbtns]{justify-content:center!important}}
+</style>
+</helmet>
+
+<div style="font-family:'DM Sans',sans-serif">
+  <sc-if value="{{ visible }}" hint-placeholder-val="{{ true }}">
+    <div role="dialog" aria-label="Aviso de cookies" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:200;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;max-width:1100px;margin:0 auto;background:#1A1C16;border:1px solid rgba(253,234,196,0.14);border-radius:22px;padding:20px 24px;box-shadow:0 24px 60px -20px rgba(0,0,0,0.6);animation:ckIn .45s cubic-bezier(.2,.7,.2,1) both" data-ckbar>
+      <p style="font-size:13.5px;line-height:1.6;color:#C9C7BC;max-width:60ch;margin:0">
+        Usamos almacenamiento técnico necesario para que la web funcione y recursos de terceros (tipografías y CDN). No usamos cookies de analítica ni de publicidad.
+        <a href="Legal.dc.html#cookies" style="color:#E8C547;text-decoration:underline;text-underline-offset:2px">Más información</a>.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap" data-ckbtns>
+        <button onClick="{{ reject }}" style="cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:#E9E4D5;background:transparent;border:1.5px solid #3A3D31;padding:12px 22px;border-radius:999px;transition:all .2s ease" style-hover="border-color:#E8C547;color:#FDEAC4">Rechazar</button>
+        <button onClick="{{ accept }}" style="cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:#11130E;background:#E8C547;border:none;padding:12px 24px;border-radius:999px;transition:all .2s ease" style-hover="background:#FDEAC4">Aceptar</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { visible: false };
+  componentDidMount() {
+    try {
+      const c = window.localStorage.getItem('dsl-cookie-consent');
+      if (!c) this.setState({ visible: true });
+    } catch (e) { /* almacenamiento no disponible: no mostramos banner */ }
+  }
+  decide(value) {
+    try { window.localStorage.setItem('dsl-cookie-consent', value); } catch (e) {}
+    this.setState({ visible: false });
+  }
+  renderVals() {
+    return {
+      visible: this.state.visible,
+      accept: () => this.decide('accepted'),
+      reject: () => this.decide('rejected'),
+    };
+  }
+}
+</script>
+</body>
+</html>

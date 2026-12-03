@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site-mix.css">
+<link rel="stylesheet" href="./p-interior-n.css">
+<style>
+  :root{--cream:#FDEAC4;--cream-soft:#FDFAF0;--green:#506251;--green-dark:#3A4A3B;--ink:#1F2A1C;--text:#4A5444;--gold:#E8C547;--line:#E7D9B6;--label:#636B4C;--night:#11130E;--night-2:#1A1C16;--gold-deep:#D4AF37;--paper:#FAF7F0;--muted:#B7BBA6;--on-green:#C9D3B0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  ::selection{background:var(--green);color:var(--cream)}
+  @keyframes bubRise{0%{transform:translateY(40px);opacity:0}14%{opacity:.6}86%{opacity:.6}100%{transform:translateY(-160px);opacity:0}}
+  @keyframes rvUp{from{transform:translateY(34px)}to{transform:none}}
+  .reveal{animation:rvUp .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 24%}
+  @media(max-width:920px){
+    [data-quinta]{grid-template-columns:1fr!important}
+    [data-protocol]{grid-template-columns:1fr!important}
+    [data-torre]{grid-template-columns:1fr!important}
+    [data-princ]{grid-template-columns:1fr!important}
+  }
+  @media(max-width:719px){br.lb{display:none}}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important}}
+  body{color:#2A3326;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+</style>
+</helmet>
+
+<div data-screen-label="DSL — Método">
+
+  <dc-import name="Nav" active="metodo" hint-size="100%,90px"></dc-import>
+
+  <!-- PORTADA: foto con regla de medida -->
+  <header class="nm int-hero" data-mod="hero">
+    <div class="container int-hero__grid">
+      <div class="stack">
+        <h1>La pastelería, tratada como ciencia.</h1>
+        <p class="lead">Precisión de laboratorio y sensibilidad de obrador en cada fórmula.</p>
+        <div class="actions">
+          <a class="btn" href="Formulas.dc.html">Ver las fórmulas</a>
+          <a class="btn btn--ghost" href="#protocolo">Cómo trabajamos</a>
+        </div>
+      </div>
+      <figure class="men-ruler">
+        <div class="men-ruler__img"><img src="assets/milhojas-card.jpg" alt="Milhojas de hojaldre caramelizado"></div>
+        <figcaption>Milhojas de hojaldre caramelizado: al plato en menos de 4 minutos.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- QUINTA GAMA: definición + tres datos -->
+  <section class="nm section section--tan" data-mod="quinta" aria-labelledby="t-quinta">
+    <div class="container men-quinta">
+      <div class="stack">
+        <h2 id="t-quinta" class="h-section">Alta cocina, lista para regenerar.</h2>
+        <p>La quinta gama es producto de alta pastelería elaborado, cocinado y conservado en frío para regenerarse en segundos. Te damos el resultado de un obrador profesional, sin obrador, sin mermas y sin depender de manos expertas en cada turno.</p>
+      </div>
+      <dl class="men-specs">
+        <div><dt>Conservación</dt><dd>−18 °C</dd></div>
+        <div><dt>Regeneración</dt><dd>En minutos</dd></div>
+        <div><dt>Merma</dt><dd>Cero</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PROTOCOLO: línea de cuatro fases -->
+  <section id="protocolo" class="nm section" data-mod="protocolo" aria-labelledby="t-proto">
+    <div class="container">
+      <h2 id="t-proto" class="h-section">Cuatro fases. Una sola constante: la precisión.</h2>
+      <ol class="men-line">
+        <sc-for list="{{ protocol }}" as="p" hint-placeholder-count="4">
+          <li class="reveal"><span class="men-line__num">{{ p.num }}</span><h3>{{ p.t }}</h3><p>{{ p.d }}</p></li>
+        </sc-for>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PRINCIPIOS -->
+  <section data-mod="principios" aria-label="Principios" style="padding:clamp(64px,8vw,120px) clamp(20px,5vw,72px)">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="reveal">
+        <span style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--green)">Los principios activos</span>
+        <h2 style="font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(30px,3.8vw,54px);line-height:1.04;color:var(--ink);margin-top:12px;max-width:14em">Tres reacciones que diseñan cada fórmula.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px);margin-top:clamp(36px,5vw,56px)" data-princ>
+        <sc-for list="{{ principios }}" as="m" hint-placeholder-count="3">
+          <div class="reveal" style="background:var(--ink);color:var(--cream);border-radius:32px;padding:clamp(28px,2.8vw,42px);display:flex;flex-direction:column;min-height:300px">
+            <span style="width:50px;height:50px;border-radius:999px;background:rgba(232,197,71,.16);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px">{{ m.icon }}</span>
+            <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;color:#7E8472;margin-top:auto">{{ m.num }}</div>
+            <h3 style="font-family:'Playfair Display',serif;font-weight:600;font-size:25px;margin-top:8px">{{ m.t }}</h3>
+            <p style="font-size:14.5px;line-height:1.6;color:var(--muted);margin-top:10px">{{ m.d }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBRADOR × LABORATORIO -->
+  <section class="nm section" data-mod="obrador" aria-labelledby="t-obrador">
+    <div class="container duo">
+      <div class="duo__media men-obrador__media"><img src="assets/portada-3.jpg" alt="Postres de Dessert Solution Lab sobre tablas de madera"></div>
+      <div class="stack">
+        <h2 id="t-obrador" class="h-section">Tradición de obrador, ejecución de laboratorio.</h2>
+        <p>Unimos el saber de la <strong>alta pastelería de obrador</strong> con capacidad productiva industrial. El resultado: producto de autor que se sirve igual en Madrid que en Málaga, hoy y dentro de seis meses.</p>
+        <p class="men-triad">Tradición × Producción × Precisión</p>
+        <a class="btn btn--ghost" href="Contacto.dc.html">Hablar con el equipo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LLAMADA FINAL: panel tinta con tres platos -->
+  <section class="nm section int-cta" data-mod="cta" aria-labelledby="t-cta">
+    <div class="container">
+      <div class="int-cta__panel">
+        <div class="stack">
+          <h2 id="t-cta">Lleva el método a tu carta.</h2>
+          <div class="actions">
+            <a class="btn btn--gold" href="Formulas.dc.html">Ver las fórmulas</a>
+            <a class="btn btn--on-dark" href="Contacto.dc.html">Pedir muestras</a>
+          </div>
+        </div>
+        <div class="int-cta__plates" aria-hidden="true">
+          <img src="assets/tatin-card.jpg" alt="">
+          <img src="assets/torrija-crema-card.jpg" alt="">
+          <img src="assets/milhojas-card.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+  <dc-import name="CookieBanner" hint-size="100%,0"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      protocol: [
+        { num: '01', t: 'Formular', d: 'Escandallo, textura y conservación se diseñan antes de la primera prueba. Si no deja margen, no avanza.' },
+        { num: '02', t: 'Producir', d: 'Elaboración con materia prima de primera, bajo control de proceso.' },
+        { num: '03', t: 'Abatir', d: 'Congelación rápida a -18 °C que fija textura y sabor sin conservantes innecesarios.' },
+        { num: '04', t: 'Ejecutar', d: 'En tu cocina: regenerar, emplatar y servir en minutos. Mismo resultado, cada vez.' },
+      ],
+      principios: [
+        { num: 'R-01', icon: '✦', t: 'Rentabilidad medida', d: 'Cada fórmula nace con su escandallo. El margen no es una sorpresa: es un dato de partida.' },
+        { num: 'R-02', icon: '⏱', t: 'Ejecución mínima', d: 'Del congelador al plato en menos de 5 minutos, sin mermas ni dependencia de un pastelero en sala.' },
+        { num: 'R-03', icon: '◎', t: 'Constancia absoluta', d: 'El mismo producto en cada pedido y temporada. La regularidad que sostiene una carta.' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

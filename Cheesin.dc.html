@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site-mix.css">
+<link rel="stylesheet" href="./p-cheesin-n.css">
+<style>
+  :root{--gold-deep:var(--color-gold-deep);--night:#11130E;--paper:#FAF7F0;--gold:#E8C547}
+  [data-hero]{font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+  [data-hero] *{box-sizing:border-box;margin:0;padding:0}
+  @keyframes rvUp{from{transform:translateY(34px)}to{transform:none}}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  @keyframes panelUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  #tartas *{box-sizing:border-box;margin:0;padding:0}
+  #tartas{font-family:var(--font-body)}
+  [data-pmore]{display:none}
+  #tartas .reveal{animation:rvUp .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 24%}
+  #tartas a:focus-visible{outline:2px solid var(--color-gold);outline-offset:3px}
+  [data-hero] a:focus-visible{outline:2px solid var(--color-gold);outline-offset:3px}
+  @media(max-width:920px){[data-hero]{grid-template-columns:1fr!important;text-align:center}br.lbw{display:none}[data-hero-cta]{justify-content:center!important}[data-p2]{flex-direction:column!important;height:auto!important}[data-p2] > div{flex:none!important;min-height:300px!important}[data-p2] > div:has([data-pactive]){min-height:0!important}[data-pactive]{position:relative!important;padding-top:200px!important}[data-pcollapsed]{flex-direction:row!important;justify-content:space-between!important;align-items:flex-end!important;padding:22px!important}[data-pcollapsed] > span:first-child{writing-mode:horizontal-tb!important;transform:none!important;font-size:26px!important}[data-pdot]{display:none}#tartas [data-pmore]{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--night);background:var(--gold-deep);padding:10px 16px;border-radius:999px;white-space:nowrap}}
+  @media(max-width:719px){br.lb{display:none}}
+  @media(prefers-reduced-motion:reduce){[data-hero] *,#tartas *{animation:none!important}}
+</style>
+</helmet>
+
+<div data-screen-label="DSL — Cheesin">
+
+  <dc-import name="Nav" active="cheesin" hint-size="100%,90px"></dc-import>
+
+  <!-- PORTADA (versión anterior, elegida) -->
+  <header data-mod="hero" aria-label="Portada" style="position:relative;min-height:100dvh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(30px,5vw,72px);padding:clamp(120px,14vw,170px) clamp(20px,5vw,72px) clamp(48px,6vw,80px);overflow:hidden" data-hero>
+    <div style="position:absolute;top:-8%;left:-6%;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.14),transparent 65%)"></div>
+    <div style="position:relative">
+      <span style="font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.4em;text-transform:uppercase;color:#C9A24B;animation:rvUp .7s ease both">Aquí nada es casualidad</span>
+      <h1 style="font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:var(--text-display);line-height:.95;letter-spacing:-.02em;color:var(--gold-deep);margin-top:18px;animation:rvUp .9s ease .06s both">Cuatro tartas<br class="lbw"> de queso.</h1>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:var(--text-display-s);line-height:1.05;color:var(--paper);margin-top:14px;animation:rvUp .9s ease .1s both">Lo difícil es elegir cuál.</p>
+      <p style="font-size:clamp(16px,1.5vw,21px);line-height:1.6;color:#E6E0D2;max-width:38em;margin-top:24px;animation:rvUp .9s ease .14s both">Textura que no se improvisa. Queso fresco D.O.P. O Cebreiro, Vainilla de Madagascar, Pistacho 100% natural y Dulce de leche artesanal de monjes cistercienses en Galicia. La rebeldía justa en cada bocado.</p>
+      <div data-hero-cta style="display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;animation:rvUp .9s ease .22s both">
+        <a href="#tartas" style="font-size:15.5px;font-weight:600;color:var(--night);background:var(--gold-deep);padding:17px 34px;border-radius:999px;text-decoration:none;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease" style-hover="background:var(--gold)">Descubrir las tartas</a>
+        <a href="Distribucion.dc.html" style="font-size:15.5px;font-weight:600;color:var(--paper);border:1.5px solid #3A3526;padding:17px 34px;border-radius:999px;text-decoration:none;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease" style-hover="border-color:var(--gold-deep)">Dónde encontrarla</a>
+      </div>
+    </div>
+    <div style="position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;animation:rvUp .9s ease .2s both">
+      <div style="position:absolute;inset:6%;border-radius:50%;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.8)">
+        <img src="assets/cheesin-hero.jpg" alt="Tarta de queso Cheesin" style="width:100%;height:100%;object-fit:cover">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,transparent 35%,rgba(17,19,14,.5) 100%)"></div>
+      </div>
+      <img src="assets/logo-cheesin-gold.png" alt="Cheesin" style="position:relative;width:40%;animation:spinSlow 44s linear infinite;filter:drop-shadow(0 12px 28px rgba(0,0,0,.6))">
+    </div>
+  </header>
+
+  <!-- MANIFIESTO -->
+  <section data-mod="manifiesto" aria-label="Manifiesto" style="background:#1A1C12;border-radius:48px;margin:0 clamp(12px,2vw,28px);padding:clamp(64px,9vw,130px) clamp(20px,6vw,72px)">
+    <div style="max-width:920px;margin:0 auto;text-align:center">
+      <span class="reveal" style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#C9A24B">Manifiesto</span>
+      <p class="reveal" style="font-family:'Playfair Display',serif;font-weight:500;font-style:italic;font-size:clamp(24px,3.4vw,46px);line-height:1.3;color:var(--gold-deep);margin-top:24px;text-wrap:balance">Aquí no venimos a hacer «otra tarta de queso». Venimos a romper esquemas: tartas sinceras, con personalidad, creadas a fuego lento y con la rebeldía justa.</p>
+    </div>
+  </section>
+
+  <!-- LAS 4 TARTAS (versión anterior, elegida) -->
+  <section id="tartas" data-mod="tartas" aria-label="Las cuatro tartas" style="padding:clamp(64px,8vw,120px) clamp(20px,5vw,72px);scroll-margin-top:90px">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="reveal" style="text-align:center">
+        <span style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#C9A24B">Las cuatro tartas</span>
+        <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:clamp(32px,4.4vw,64px);line-height:1;letter-spacing:-.02em;color:var(--paper);margin-top:14px">Cuatro caracteres. Una obsesión.</h2>
+      </div>
+      <!-- ░ LAS CUATRO TARTAS — ACORDEÓN HORIZONTAL ░ -->
+      <div style="display:flex;gap:12px;margin-top:clamp(34px,4vw,52px);height:min(74vh,640px)" data-p2>
+        <sc-for list="{{ panelsB }}" as="p" hint-placeholder-count="4">
+          <div onClick="{{ p.on }}" style="{{ p.panelStyle }}">
+            <img src="{{ p.img }}" alt="{{ p.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,19,14,.05) 0%,rgba(17,19,14,.1) 30%,rgba(17,19,14,.7) 58%,rgba(17,19,14,.96) 100%)"></div>
+            <div style="position:absolute;top:0;left:0;width:100%;height:4px;background:{{ p.color }}"></div>
+            <sc-if value="{{ p.collapsed }}" hint-placeholder-val="{{ false }}">
+              <div data-pcollapsed style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;padding:26px 0">
+                <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(20px,1.9vw,26px);color:var(--paper);white-space:nowrap;letter-spacing:.01em">{{ p.name }}</span>
+                <span data-pdot style="width:10px;height:10px;border-radius:50%;background:{{ p.color }}"></span>
+                <span data-pmore>Saber más<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ p.active }}" hint-placeholder-val="{{ true }}">
+              <div data-pactive style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,2.6vw,40px)">
+                <div style="max-width:30em;animation:panelUp .55s cubic-bezier(.22,.61,.36,1) .28s both">
+                  <span style="display:inline-block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(17,19,14,.72);border:1px solid rgba(212,175,55,.45);padding:7px 14px;border-radius:999px;margin-bottom:16px">{{ p.ingrediente }}</span>
+                  <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:clamp(34px,4vw,60px);line-height:.98;letter-spacing:-.02em;color:var(--paper)">{{ p.name }}</h3>
+                  <p style="font-size:15px;line-height:1.6;color:#E6E0D2;margin-top:12px">{{ p.descripcion }}</p>
+                  <a href="Contacto.dc.html" style="display:inline-block;margin-top:22px;font-size:15.5px;font-weight:600;color:var(--night);background:var(--gold-deep);padding:17px 34px;border-radius:999px;text-decoration:none;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease" style-hover="background:var(--gold)">Pedir muestra</a>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATOS: tabla comparada -->
+  <section class="nm chn chn-panel chn-formatos" data-mod="formatos" aria-labelledby="t-formatos">
+    <div class="container">
+      <h2 id="t-formatos">Tres tamaños, del obrador a tu carta.</h2>
+      <div class="chn-table-wrap">
+        <table class="chn-table">
+          <thead><tr><td></td><th scope="col">Grande</th><th scope="col">Midi</th><th scope="col">Mini</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Peso</th><td>2,2 kg</td><td>350 g</td><td>150 g</td></tr>
+            <tr><th scope="row">Porciones</th><td>12–14</td><td>2–3</td><td>Individual</td></tr>
+            <tr><th scope="row">Presentación</th><td>25 cm de diámetro</td><td>Caja de 40 uds</td><td>Caja de 18 uds</td></tr>
+            <tr><th scope="row">Palet</th><td>192 uds</td><td>130 cajas</td><td>90 cajas</td></tr>
+            <tr><th scope="row">Pensada para</th><td>Alta rotación y coste por ración</td><td>Cartas dinámicas y pruebas de producto</td><td>Cero merma en baja rotación</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chn-formatos__note">La Grande llega precortada de fábrica en 10, 12, 14 o 16 porciones.</p>
+    </div>
+  </section>
+
+  <!-- LLAMADA FINAL: panel de oro -->
+  <section class="nm chn section chn-cta" data-mod="cta" aria-labelledby="t-cta">
+    <div class="container">
+      <div class="chn-cta__panel">
+        <div class="chn-cta__img"><img src="assets/fundadora-entera-card.jpg" alt="La Fundadora entera"></div>
+        <div class="stack">
+          <h2 id="t-cta">Pruébala en tu cocina.</h2>
+          <p>Cuéntanos quién eres y te enviamos muestras de las cuatro tartas.</p>
+          <div class="actions">
+            <a class="btn btn--night" href="Contacto.dc.html">Pedir muestras</a>
+            <a class="btn btn--line-dark" href="Formulas.dc.html">Ver las seis fórmulas</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+  <dc-import name="CookieBanner" hint-size="100%,0"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { active: 0 };
+  renderVals() {
+    const a = this.state.active;
+    const tartas = [
+      { key: 'fundadora', name: 'La Fundadora', subtitulo: 'La auténtica tarta de tu abuela.', ingrediente: 'Queso fresco D.O.P. O Cebreiro', notas: ['cremosa', 'delicada', 'ligeramente ácida', 'envolvente'], img: 'assets/fundadora-porcion-card.jpg', whole: 'assets/fundadora-entera-card.jpg', descripcion: 'Queso fresco gallego, fundente y de acidez justa. La receta de siempre con un horneado preciso: cremosa y sin romperse en sala.' },
+      { key: 'dulzona', name: 'La Dulzona', subtitulo: 'Dulce, sin pedir permiso.', ingrediente: 'Vainilla de Madagascar y chocolate blanco Valrhona', notas: ['golosa', 'sedosa', 'vainillada', 'reconfortante'], img: 'assets/dulzona-porcion-card.jpg', whole: 'assets/dulzona-entera-card.jpg', descripcion: 'Chocolate blanco fundido y vainilla en una masa marfil, sedosa y golosa. El postre que todo el mundo repite.' },
+      { key: 'pistachona', name: 'La Pistachona', subtitulo: 'Verde, intensa, adictiva.', ingrediente: 'Pistacho 100% natural', notas: ['tostada', 'intensa', 'terrosa', 'untuosa'], img: 'assets/pistachona-porcion.jpg', whole: 'assets/pistachona-entera-card.jpg', descripcion: 'Pasta de pistacho natural, sin colorantes, con su tono terroso real. El sabor que diferencia una carta.' },
+      { key: 'argentina', name: 'La Argentina', subtitulo: 'Caramelo con acento porteño.', ingrediente: 'Dulce de leche artesanal de monjes cistercienses en Galicia', notas: ['caramelo', 'profunda', 'golosa', 'envolvente'], img: 'assets/argentina-porcion-card.jpg', whole: 'assets/argentina-entera-card.jpg', descripcion: 'Dulce de leche cocido lento sobre una base cremosa. Profundidad de caramelo y un final largo.' },
+    ];
+    const tabs = tartas.map((t, i) => ({ name: t.name, sw: 'swatch swatch--' + t.key, sel: i === a ? 'true' : 'false', on: () => this.setState({ active: i }) }));
+    const c = tartas[a];
+    const base = [
+      { name: 'La Fundadora', color: '#C8A87A', subtitulo: 'La auténtica tarta de tu abuela.', ingrediente: 'Queso fresco D.O.P. O Cebreiro', notas: ['cremosa', 'delicada', 'ligeramente ácida', 'envolvente'], img: 'assets/fundadora-porcion-card.jpg', descripcion: 'Queso fresco gallego D.O.P. O Cebreiro, fundente y de acidez justa. La receta de siempre, llevada a un horneado preciso para una textura cremosa que no se rompe en sala.' },
+      { name: 'La Dulzona', color: '#E7CF92', subtitulo: 'Dulce, sin pedir permiso.', ingrediente: 'Vainilla de Madagascar + chocolate blanco Valrhona', notas: ['golosa', 'sedosa', 'vainillada', 'reconfortante'], img: 'assets/dulzona-porcion-card.jpg', descripcion: 'Chocolate blanco fundido y vainilla en una masa marfil, sedosa y golosa. Para cartas que buscan el postre que todo el mundo repite.' },
+      { name: 'La Pistachona', color: '#8FA567', subtitulo: 'Verde, intensa, adictiva.', ingrediente: 'Pistacho 100% natural', notas: ['tostada', 'intensa', 'terrosa', 'untuosa'], img: 'assets/pistachona-porcion.jpg', descripcion: 'Pasta de pistacho natural, sin colorantes, con su tono terroso real. Untuosa e intensa: el sabor que diferencia una carta de postres.' },
+      { name: 'La Argentina', color: '#B07E52', subtitulo: 'Caramelo con acento porteño.', ingrediente: 'Dulce de leche artesanal de monjes cistercienses en Galicia', notas: ['caramelo', 'profunda', 'golosa', 'envolvente'], img: 'assets/argentina-porcion-card.jpg', descripcion: 'Dulce de leche de verdad, cocido lento, envolviendo una base cremosa. Profundidad de caramelo y un final largo que pide otra cucharada.' },
+    ];
+    const idx = (i) => '0' + (i + 1);
+    const panelsB = base.map((t, i) => ({
+      ...t, idx: idx(i), active: i === a, collapsed: i !== a,
+      on: () => this.setState({ active: i }),
+      panelStyle: `position:relative;overflow:hidden;border-radius:28px;cursor:pointer;flex:${i === a ? '3.4' : '1'};min-width:0;transition:flex .6s cubic-bezier(.4,0,.2,1);border:1px solid ${i === a ? t.color : '#2E3020'}`,
+    }));
+    return { tabs, cur: { ...c, alt: c.name + ', porción', altWhole: c.name + ', entera' }, panelsB };
+  }
+}
+</script>
+</body>
+</html>

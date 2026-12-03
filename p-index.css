@@ -1,0 +1,4 @@
+/* Página de inicio: solo ajustes propios de esta página */
+.origin { padding-block: var(--section-gap); }
+.formula-band { padding-block: var(--section-gap); }
+.portal .stack > p { max-width: 40ch; }
