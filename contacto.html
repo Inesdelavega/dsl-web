@@ -132,10 +132,10 @@ class Component extends DCLogic {
     if (!(v.nombre || '').trim()) { this.setState({ error: 'Escribe tu nombre para que sepamos a quién responder.' }); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v.email || '').trim())) { this.setState({ error: 'Revisa el email: lo necesitamos para responderte.' }); return; }
     const body = {
-      _subject: 'Web DSL · ' + flow.label + (v.empresa ? ' · ' + v.empresa : ''),
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: v.email.trim(),
+      access_key: '21e18fe8-9ff7-4c1c-855f-fe42eb4bc522',
+      subject: 'Web DSL · ' + flow.label + (v.empresa ? ' · ' + v.empresa : ''),
+      from_name: 'Web DSL',
+      replyto: v.email.trim(),
       Motivo: flow.label,
     };
     flow.fields.forEach((f) => { body[f.label] = (v[f.key] || '').trim() || '—'; });
@@ -144,7 +144,7 @@ class Component extends DCLogic {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
     try {
-      const r = await fetch('https://formsubmit.co/ajax/operaciones@dslspain.com', {
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(body),
