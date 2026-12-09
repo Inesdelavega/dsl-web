@@ -140,17 +140,23 @@ class Component extends DCLogic {
     };
     flow.fields.forEach((f) => { body[f.label] = (v[f.key] || '').trim() || '—'; });
     this.setState({ sending: true, error: '' });
+    // Si el servicio no contesta en 15 s, avisamos en vez de dejar el botón en «Enviando…»
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
     try {
       const r = await fetch('https://formsubmit.co/ajax/operaciones@dslspain.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(body),
+        signal: ctrl ? ctrl.signal : undefined,
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'envío rechazado');
       this.setState({ sending: false, sent: true });
     } catch (err) {
       this.setState({ sending: false, error: 'No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos a operaciones@dslspain.com.' });
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   }
 
