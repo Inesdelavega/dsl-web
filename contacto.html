@@ -1,23 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>Contacto y muestras · Dessert Solution Lab</title>
+<meta name="description" content="Pide muestras, hazte distribuidor o habla con nuestro equipo comercial. Elige el motivo y te respondemos en menos de 24 horas laborables.">
+<link rel="canonical" href="https://dslspain.com/contacto">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Dessert Solution Lab">
+<meta property="og:title" content="Contacto y muestras · Dessert Solution Lab">
+<meta property="og:description" content="Pide muestras, hazte distribuidor o habla con nuestro equipo comercial. Elige el motivo y te respondemos en menos de 24 horas laborables.">
+<meta property="og:url" content="https://dslspain.com/contacto">
+<meta property="og:image" content="https://dslspain.com/assets/og-dsl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#11130E">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="./site-mix.css">
 <link rel="stylesheet" href="./p-interior-n.css">
 </helmet>
 
 <div data-screen-label="DSL — Contacto">
 
-  <dc-import name="Nav" active="" hint-size="100%,90px"></dc-import>
+  <dc-import name="Nav" active="contacto" hint-size="100%,90px"></dc-import>
 
   <!-- PORTADA: titular y contacto directo -->
   <header class="nm con-hero" data-mod="hero">
@@ -40,7 +56,7 @@
       <div class="con-flows" role="group" aria-label="Motivo del contacto">
         <sc-for list="{{ flows }}" as="fl" hint-placeholder-count="3">
           <button type="button" class="con-flow" aria-pressed="{{ fl.on }}" onClick="{{ fl.select }}">
-            <span class="con-flow__label">{{ fl.label }}</span>
+            <span class="con-flow__label"><span class="con-flow__long">{{ fl.label }}</span><span class="con-flow__short">{{ fl.short }}</span></span>
             <span class="con-flow__sub">{{ fl.sub }}</span>
           </button>
         </sc-for>
@@ -56,14 +72,27 @@
           </div>
         </sc-if>
         <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
-          <form onSubmit="{{ submit }}">
+          <form onSubmit="{{ submit }}" noValidate="true">
             <p class="con-card__hint">{{ flowHint }}</p>
+            <p class="con-req-note"><span aria-hidden="true">*</span> Campo obligatorio. Necesitamos además un email o un teléfono para responderte.</p>
             <div class="con-fields">
               <sc-for list="{{ fields }}" as="f" hint-placeholder-count="6">
                 <div class="{{ f.cls }}">
-                  <label for="{{ f.id }}">{{ f.label }}</label>
+                  <sc-if value="{{ f.isChecks }}" hint-placeholder-val="{{ false }}">
+                    <fieldset class="con-checks">
+                      <legend>{{ f.label }}</legend>
+                      <div class="con-checks__list">
+                        <sc-for list="{{ f.checks }}" as="c" hint-placeholder-count="9">
+                          <label class="con-check"><input type="checkbox" checked="{{ c.on }}" onChange="{{ c.toggle }}"><span>{{ c.label }}</span></label>
+                        </sc-for>
+                      </div>
+                    </fieldset>
+                  </sc-if>
+                  <sc-if value="{{ f.hasLabel }}" hint-placeholder-val="{{ true }}">
+                    <label for="{{ f.id }}">{{ f.label }}<sc-if value="{{ f.req }}" hint-placeholder-val="{{ false }}"><span class="con-req" aria-hidden="true"> *</span></sc-if></label>
+                  </sc-if>
                   <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}">
-                    <select id="{{ f.id }}" value="{{ f.value }}" onChange="{{ f.onChange }}">
+                    <select id="{{ f.id }}" value="{{ f.value }}" onChange="{{ f.onChange }}" required="{{ f.req }}" aria-required="{{ f.reqAttr }}" aria-invalid="{{ f.invalid }}" aria-describedby="{{ f.errId }}">
                       <option value="">Selecciona…</option>
                       <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
                     </select>
@@ -72,18 +101,31 @@
                     <textarea id="{{ f.id }}" value="{{ f.value }}" onChange="{{ f.onChange }}" rows="3" placeholder="{{ f.ph }}"></textarea>
                   </sc-if>
                   <sc-if value="{{ f.isInput }}" hint-placeholder-val="{{ true }}">
-                    <input id="{{ f.id }}" type="{{ f.type }}" value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="{{ f.ph }}">
+                    <input id="{{ f.id }}" type="{{ f.type }}" value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="{{ f.ph }}" autoComplete="{{ f.ac }}" inputMode="{{ f.im }}" required="{{ f.req }}" aria-required="{{ f.reqAttr }}" aria-invalid="{{ f.invalid }}" aria-describedby="{{ f.errId }}">
+                  </sc-if>
+                  <sc-if value="{{ f.hasErr }}" hint-placeholder-val="{{ false }}">
+                    <p class="con-field-err" id="{{ f.errId }}">{{ f.err }}</p>
                   </sc-if>
                 </div>
               </sc-for>
             </div>
-            <input type="text" name="_honey" class="con-hp" hidden autocomplete="off">
+            <div class="con-hp" aria-hidden="true"><label for="con-hp-input">No rellenes este campo</label><input id="con-hp-input" type="text" name="_honey" tabIndex="-1" autoComplete="off"></div>
             <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
               <p class="con-error" role="alert">{{ errorMsg }}</p>
             </sc-if>
+
+            <div class="{{ privCls }}">
+              <label class="con-priv__check" for="con-privacidad">
+                <input id="con-privacidad" type="checkbox" checked="{{ acepta }}" onChange="{{ toggleAcepta }}" aria-required="true" aria-invalid="{{ privInvalid }}" aria-describedby="con-privacidad-info con-privacidad-err">
+                <span>He leído y acepto la <a href="/legal#privacidad">política de privacidad</a><span class="con-req" aria-hidden="true"> *</span></span>
+              </label>
+              <sc-if value="{{ privErr }}" hint-placeholder-val="{{ false }}">
+                <p class="con-field-err" id="con-privacidad-err">{{ privErrMsg }}</p>
+              </sc-if>
+              <p class="con-priv__info" id="con-privacidad-info"><strong>Responsable:</strong> Dessert Solution Lab, S.L. <strong>Finalidad:</strong> atender tu solicitud. <strong>Legitimación:</strong> tu consentimiento. <strong>Destinatarios:</strong> no se ceden datos a terceros, salvo obligación legal; el envío lo gestiona nuestro proveedor de formularios. <strong>Derechos:</strong> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a {{ flowEmail }}. Más información en la <a href="/legal#privacidad">política de privacidad</a>.</p>
+            </div>
             <div class="con-card__foot">
-              <button type="submit" class="btn">{{ submitLabel }}</button>
-              <p>Tus datos se envían a {{ flowEmail }} y no se comparten con terceros. Consulta la <a href="/legal#privacidad">política de privacidad</a>.</p>
+              <button type="submit" class="btn" disabled="{{ sending }}" aria-busy="{{ busyAttr }}">{{ submitLabel }}</button>
             </div>
           </form>
         </sc-if>
@@ -97,28 +139,62 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{}">
 class Component extends DCLogic {
-  state = { flow: 'muestras', sent: false, sending: false, error: '', form: {} };
+  state = { flow: 'muestras', sent: false, sending: false, error: '', errors: {}, form: {}, productos: [], acepta: false };
 
-  // Llegada desde el mapa de Distribución: ?motivo=comercial|distribuidor&provincia=…&ccaa=…
+  // Llegada con parámetros: ?motivo=muestras|comercial|distribuidor&producto=…&provincia=…
   componentDidMount() {
     try {
       const q = new URLSearchParams(window.location.search);
-      const motivo = q.get('motivo'), prov = q.get('provincia') || '', ccaa = q.get('ccaa') || '';
-      const zona = this.ccaa().includes(ccaa) ? ccaa : '';
+      const motivo = q.get('motivo'), prov = q.get('provincia') || '', producto = q.get('producto') || '';
+      const provincia = this.provincias().includes(prov) ? prov : '';
       if (motivo === 'comercial') {
-        this.setState({ flow: 'comercial', form: { ccaa: zona, mensaje: prov ? 'Quiero comprar DSL en ' + prov + '. ¿Me ponéis en contacto con vuestro distribuidor?' : '' } });
+        this.setState({ flow: 'comercial', form: { provincia, mensaje: prov ? 'Quiero comprar DSL en ' + prov + '. ¿Me ponéis en contacto con vuestro distribuidor?' : '' } });
       } else if (motivo === 'distribuidor') {
-        this.setState({ flow: 'distribuidor', form: { zona } });
+        this.setState({ flow: 'distribuidor', form: { provincia } });
+      } else if (motivo === 'muestras') {
+        const p = this.productos().find((x) => x.slug === producto);
+        const elegidos = producto === 'cheesin' ? this.productos().filter((x) => x.cheesin) : (p ? [p] : []);
+        const nombre = producto === 'cheesin' ? 'Cheesin (las cuatro tartas)' : (p ? p.label : '');
+        this.setState({ flow: 'muestras', productos: elegidos.map((x) => x.label), form: nombre ? { mensaje: 'Me interesa: ' + nombre } : {} });
       }
     } catch (e) { /* sin parámetros: formulario por defecto */ }
   }
 
-  ccaa() {
-    return ['Andalucía', 'Aragón', 'Asturias', 'Baleares', 'Canarias', 'Cantabria', 'Castilla-La Mancha', 'Castilla y León', 'Cataluña', 'C. Valenciana', 'Extremadura', 'Galicia', 'La Rioja', 'Madrid', 'Murcia', 'Navarra', 'País Vasco', 'Ceuta', 'Melilla'];
+  productos() {
+    return [
+      { slug: 'la-fundadora', label: 'Cheesin La Fundadora', cheesin: true },
+      { slug: 'la-dulzona', label: 'Cheesin La Dulzona', cheesin: true },
+      { slug: 'la-pistachona', label: 'Cheesin La Pistachona', cheesin: true },
+      { slug: 'la-argentina', label: 'Cheesin La Argentina', cheesin: true },
+      { slug: 'milhojas', label: 'Milhojas caramelizado' },
+      { slug: 'tatin', label: 'Tatin de manzana' },
+      { slug: 'torrija', label: 'Torrija de brioche' },
+      { slug: 'banda', label: 'Banda de manzana' },
+      { slug: 'torrija-clasica', label: 'Torrija clásica' },
+    ];
   }
 
-  // Envío real: FormSubmit reenvía cada solicitud a operaciones@dslspain.com
-  async send(flow, formEl) {
+  // Mismos nombres que el mapa de Distribución
+  provincias() {
+    return ['A Coruña', 'Albacete', 'Alicante', 'Almería', 'Araba/Álava', 'Asturias', 'Ávila', 'Badajoz', 'Barcelona', 'Bizkaia', 'Burgos', 'Cáceres', 'Cádiz', 'Cantabria', 'Castellón', 'Ceuta', 'Ciudad Real', 'Córdoba', 'Cuenca', 'Gipuzkoa', 'Girona', 'Granada', 'Guadalajara', 'Huelva', 'Huesca', 'Illes Balears', 'Jaén', 'La Rioja', 'Las Palmas', 'León', 'Lleida', 'Lugo', 'Madrid', 'Málaga', 'Melilla', 'Murcia', 'Navarra', 'Ourense', 'Palencia', 'Pontevedra', 'Salamanca', 'Santa Cruz de Tenerife', 'Segovia', 'Sevilla', 'Soria', 'Tarragona', 'Teruel', 'Toledo', 'Valencia', 'Valladolid', 'Zamora', 'Zaragoza']
+      .sort((a, b) => a.localeCompare(b, 'es'))
+      .concat(['Fuera de España']);
+  }
+
+  validate(flow, v) {
+    const e = {};
+    const email = (v.email || '').trim(), tel = (v.telefono || '').replace(/[\s().-]/g, '');
+    if (!(v.nombre || '').trim()) e.nombre = 'Escribe tu nombre para que sepamos a quién responder.';
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = 'Revisa el email: parece que falta algo.';
+    else if (!email && !tel) e.email = 'Déjanos un email o un teléfono para responderte.';
+    if (tel && !/^\+?\d{9,15}$/.test(tel)) e.telefono = 'Revisa el teléfono: debe tener al menos 9 cifras.';
+    flow.fields.forEach((f) => { if (f.req && f.kind === 'select' && !v[f.key]) e[f.key] = f.reqMsg; });
+    if (!this.state.acepta) e.privacidad = 'Para enviar la solicitud necesitamos que aceptes la política de privacidad.';
+    return e;
+  }
+
+  // Envío real: Web3Forms reenvía cada solicitud a operaciones@dslspain.com
+  async send(flow) {
     if (this.state.sending) return;
     // Se lee lo escrito en pantalla en el momento de enviar (el estado puede ir un paso por detrás)
     const v = { ...this.state.form };
@@ -126,20 +202,31 @@ class Component extends DCLogic {
       const el = document.getElementById('f-' + flow.id + '-' + f.key);
       if (el && typeof el.value === 'string') v[f.key] = el.value;
     });
-    const hp = document.querySelector('.con-card input[name="_honey"]');
-    const honey = hp ? hp.value : '';
-    if (honey) { this.setState({ sent: true }); return; }
-    if (!(v.nombre || '').trim()) { this.setState({ error: 'Escribe tu nombre para que sepamos a quién responder.' }); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v.email || '').trim())) { this.setState({ error: 'Revisa el email: lo necesitamos para responderte.' }); return; }
+    const hp = document.getElementById('con-hp-input');
+    if (hp && hp.value) { this.setState({ sent: true }); return; }
+    const errors = this.validate(flow, v);
+    const bad = Object.keys(errors);
+    if (bad.length) {
+      this.setState({ errors, error: 'Revisa los campos marcados.' }, () => {
+        const first = flow.fields.find((f) => errors[f.key]);
+        const el = first ? document.getElementById('f-' + flow.id + '-' + first.key) : document.getElementById('con-privacidad');
+        if (el) el.focus();
+      });
+      return;
+    }
+    const email = (v.email || '').trim();
     const body = {
       access_key: '21e18fe8-9ff7-4c1c-855f-fe42eb4bc522',
       subject: 'Web DSL · ' + flow.label + (v.empresa ? ' · ' + v.empresa : ''),
       from_name: 'Web DSL',
-      replyto: v.email.trim(),
       Motivo: flow.label,
+      'Acepta privacidad': 'Sí',
     };
-    flow.fields.forEach((f) => { body[f.label] = (v[f.key] || '').trim() || '—'; });
-    this.setState({ sending: true, error: '' });
+    if (email) body.replyto = email;
+    flow.fields.forEach((f) => {
+      body[f.label] = f.kind === 'checks' ? (this.state.productos.join(', ') || '—') : ((v[f.key] || '').trim() || '—');
+    });
+    this.setState({ sending: true, error: '', errors: {} });
     // Si el servicio no contesta en 15 s, avisamos en vez de dejar el botón en «Enviando…»
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
@@ -148,7 +235,7 @@ class Component extends DCLogic {
         method: 'POST',
         // FormData (sin cabecera JSON) evita la consulta CORS previa, que Web3Forms rechaza
         headers: { Accept: 'application/json' },
-        body: (() => { const fd = new FormData(); Object.keys(body).forEach((k) => fd.append(k.normalize('NFD').replace(/[\u0300-\u036f]/g, ''), body[k])); return fd; })(),
+        body: (() => { const fd = new FormData(); Object.keys(body).forEach((k) => fd.append(k.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, ''), body[k])); return fd; })(),
         signal: ctrl ? ctrl.signal : undefined,
       });
       const j = await r.json().catch(() => ({}));
@@ -163,58 +250,86 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state;
+    const nombre = { key: 'nombre', label: 'Nombre', type: 'text', ph: 'Tu nombre', ac: 'name', req: true };
+    const telefono = { key: 'telefono', label: 'Teléfono', type: 'tel', ph: '+34 …', ac: 'tel', im: 'tel' };
+    const email = { key: 'email', label: 'Email', type: 'email', ph: 'tu@correo.com', ac: 'email', im: 'email' };
     const flowDefs = [
-      { id: 'muestras', label: 'Solicitar muestras', sub: 'Pruébalo en tu cocina', email: 'operaciones@dslspain.com', hint: 'Cuéntanos tu negocio y te enviamos muestras', submit: 'Solicitar muestras', primary: true,
+      { id: 'muestras', label: 'Solicitar muestras', short: 'Muestras', sub: 'Pruébalo en tu cocina', email: 'operaciones@dslspain.com', hint: 'Cuéntanos tu negocio y te enviamos muestras', submit: 'Solicitar muestras', primary: true,
         fields: [
-          { key: 'nombre', label: 'Nombre', type: 'text', ph: 'Tu nombre' },
-          { key: 'empresa', label: 'Empresa', type: 'text', ph: 'Nombre del negocio' },
-          { key: 'telefono', label: 'Teléfono', type: 'tel', ph: '+34 …' },
-          { key: 'email', label: 'Email', type: 'email', ph: 'tu@correo.com' },
-          { key: 'tipo', label: 'Tipo de negocio', kind: 'select', options: ['Restaurante', 'Grupo de restauración', 'Hotel', 'Catering'], full: true },
-          { key: 'mensaje', label: 'Mensaje (opcional)', kind: 'area', ph: '¿Qué fórmulas te interesan?', full: true },
+          nombre,
+          { key: 'empresa', label: 'Empresa', type: 'text', ph: 'Nombre del negocio', ac: 'organization' },
+          telefono,
+          email,
+          { key: 'tipo', label: 'Tipo de negocio', kind: 'select', options: ['Restaurante', 'Grupo de restauración', 'Hotel', 'Catering', 'Cafetería', 'Pastelería / Panadería', 'Otro'], full: true, req: true, reqMsg: 'Elige el tipo de negocio.' },
+          { key: 'productos', label: '¿Qué fórmulas quieres probar?', kind: 'checks', full: true },
+          { key: 'mensaje', label: 'Mensaje (opcional)', kind: 'area', ph: 'Cuéntanos qué necesitas', full: true },
         ] },
-      { id: 'comercial', label: 'Contacto comercial', sub: 'Habla con un comercial', email: 'operaciones@dslspain.com', hint: 'Te pondremos en contacto con un comercial', submit: 'Enviar consulta', primary: false,
+      { id: 'comercial', label: 'Contacto comercial', short: 'Comercial', sub: 'Habla con un comercial', email: 'operaciones@dslspain.com', hint: 'Te pondremos en contacto con un comercial', submit: 'Enviar consulta', primary: false,
         fields: [
-          { key: 'nombre', label: 'Nombre', type: 'text', ph: 'Tu nombre' },
-          { key: 'empresa', label: 'Empresa', type: 'text', ph: 'Nombre del negocio' },
-          { key: 'cargo', label: 'Cargo', type: 'text', ph: 'Tu cargo' },
-          { key: 'telefono', label: 'Teléfono', type: 'tel', ph: '+34 …' },
-          { key: 'email', label: 'Email', type: 'email', ph: 'tu@correo.com' },
-          { key: 'ccaa', label: 'Comunidad autónoma', kind: 'select', options: this.ccaa() },
+          nombre,
+          { key: 'empresa', label: 'Empresa', type: 'text', ph: 'Nombre del negocio', ac: 'organization' },
+          { key: 'cargo', label: 'Cargo', type: 'text', ph: 'Tu cargo', ac: 'organization-title' },
+          telefono,
+          email,
+          { key: 'provincia', label: 'Provincia', kind: 'select', options: this.provincias(), req: true, reqMsg: 'Elige tu provincia.' },
           { key: 'mensaje', label: 'Mensaje', kind: 'area', ph: 'Cuéntanos qué necesitas', full: true },
         ] },
-      { id: 'distribuidor', label: 'Quiero ser distribuidor', sub: 'Únete a la red DSL', email: 'operaciones@dslspain.com', hint: 'Únete a nuestra red de distribución', submit: 'Quiero distribuir', primary: true,
+      { id: 'distribuidor', label: 'Quiero ser distribuidor', short: 'Distribuidor', sub: 'Únete a la red DSL', email: 'operaciones@dslspain.com', hint: 'Únete a nuestra red de distribución', submit: 'Quiero distribuir', primary: true,
         fields: [
-          { key: 'nombre', label: 'Nombre', type: 'text', ph: 'Tu nombre' },
-          { key: 'empresa', label: 'Empresa', type: 'text', ph: 'Razón social' },
-          { key: 'nif', label: 'NIF / CIF', type: 'text', ph: 'NIF / CIF' },
-          { key: 'zona', label: 'Zona de distribución', kind: 'select', options: this.ccaa() },
+          nombre,
+          { key: 'empresa', label: 'Empresa', type: 'text', ph: 'Razón social', ac: 'organization' },
+          { key: 'nif', label: 'NIF / CIF', type: 'text', ph: 'NIF / CIF', ac: 'off' },
+          { key: 'provincia', label: 'Provincia de distribución', kind: 'select', options: this.provincias(), req: true, reqMsg: 'Elige la provincia donde distribuirías.' },
           { key: 'volumen', label: 'Volumen aproximado', kind: 'select', options: ['< 500 uds/mes', '500 – 2.000 uds/mes', '2.000 – 5.000 uds/mes', '> 5.000 uds/mes'] },
-          { key: 'telefono', label: 'Teléfono', type: 'tel', ph: '+34 …' },
-          { key: 'email', label: 'Email', type: 'email', ph: 'tu@correo.com' },
+          telefono,
+          email,
+          { key: 'mensaje', label: 'Mensaje (opcional)', kind: 'area', ph: 'Cuéntanos sobre tu empresa y tu red', full: true },
         ] },
     ];
 
-    const flows = flowDefs.map((f) => ({ id: f.id, label: f.label, sub: f.sub, on: s.flow === f.id ? 'true' : 'false', select: () => this.setState({ flow: f.id, sent: false, error: '' }) }));
+    const flows = flowDefs.map((f) => ({ id: f.id, label: f.label, short: f.short, sub: f.sub, on: s.flow === f.id ? 'true' : 'false', select: () => this.setState({ flow: f.id, sent: false, error: '', errors: {} }) }));
 
     const current = flowDefs.find((f) => f.id === s.flow) || flowDefs[0];
-    const fields = current.fields.map((f) => ({
-      ...f,
-      isSelect: f.kind === 'select', isArea: f.kind === 'area', isInput: !f.kind,
-      type: f.type || 'text', ph: f.ph || '', value: s.form[f.key] || '',
-      id: 'f-' + current.id + '-' + f.key, cls: 'field' + (f.full ? ' con-full' : ''),
-      onChange: (e) => this.setState({ form: { ...this.state.form, [f.key]: e.target.value } }),
-    }));
+    const fields = current.fields.map((f) => {
+      const id = 'f-' + current.id + '-' + f.key;
+      const err = (s.errors || {})[f.key] || '';
+      return {
+        ...f,
+        isSelect: f.kind === 'select', isArea: f.kind === 'area', isChecks: f.kind === 'checks', isInput: !f.kind, hasLabel: f.kind !== 'checks',
+        type: f.type || 'text', ph: f.ph || '', value: s.form[f.key] || '', ac: f.ac || 'on', im: f.im || 'text',
+        req: !!f.req, reqAttr: f.req ? 'true' : 'false',
+        err, hasErr: !!err, invalid: err ? 'true' : 'false', errId: id + '-err',
+        id, cls: 'field' + (f.full ? ' con-full' : '') + (err ? ' is-invalid' : ''),
+        checks: f.kind === 'checks' ? this.productos().map((p) => ({
+          label: p.label, on: s.productos.includes(p.label),
+          toggle: () => this.setState((st) => ({ productos: st.productos.includes(p.label) ? st.productos.filter((x) => x !== p.label) : st.productos.concat(p.label) })),
+        })) : [],
+        onChange: (e) => {
+          const val = e.target.value;
+          this.setState((st) => {
+            const errors = { ...st.errors }; delete errors[f.key];
+            if (f.key === 'telefono' || f.key === 'email') delete errors.email;
+            return { form: { ...st.form, [f.key]: val }, errors };
+          });
+        },
+      };
+    });
 
     return {
       flows, fields,
       sent: s.sent, showForm: !s.sent,
       flowHint: current.hint, flowEmail: current.email,
       submitLabel: s.sending ? 'Enviando…' : current.submit,
+      sending: s.sending, busyAttr: s.sending ? 'true' : 'false',
+      acepta: !!s.acepta,
+      toggleAcepta: (e) => { const on = e.target.checked; this.setState((st) => { const errors = { ...st.errors }; delete errors.privacidad; return { acepta: on, errors }; }); },
+      privErr: !!(s.errors || {}).privacidad, privErrMsg: (s.errors || {}).privacidad || '',
+      privInvalid: (s.errors || {}).privacidad ? 'true' : 'false',
+      privCls: 'con-priv' + ((s.errors || {}).privacidad ? ' is-invalid' : ''),
       hasError: !!s.error, errorMsg: s.error,
       sentMsg: `Hemos dirigido tu solicitud a ${current.email}. Te respondemos en menos de 24 h laborables.`,
-      submit: (e) => { e.preventDefault(); this.send(current, e.target); },
-      reset: () => this.setState({ sent: false, error: '', form: {} }),
+      submit: (e) => { e.preventDefault(); this.send(current); },
+      reset: () => this.setState({ sent: false, error: '', errors: {}, form: {}, productos: [], acepta: false }),
     };
   }
 }

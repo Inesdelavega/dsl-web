@@ -1,23 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>Quiénes somos · Dessert Solution Lab</title>
+<meta name="description" content="Gastronomía, pastelería y negocio de hostelería, puestos en forma de producto. Conoce el laboratorio detrás de cada fórmula de DSL.">
+<link rel="canonical" href="https://dslspain.com/quienes-somos">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Dessert Solution Lab">
+<meta property="og:title" content="Quiénes somos · Dessert Solution Lab">
+<meta property="og:description" content="Gastronomía, pastelería y negocio de hostelería, puestos en forma de producto. Conoce el laboratorio detrás de cada fórmula de DSL.">
+<meta property="og:url" content="https://dslspain.com/quienes-somos">
+<meta property="og:image" content="https://dslspain.com/assets/og-dsl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#11130E">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="./site-mix.css">
 <link rel="stylesheet" href="./p-interior-n.css">
 </helmet>
 
 <div data-screen-label="DSL — Quiénes somos">
 
-  <dc-import name="Nav" active="" hint-size="100%,90px"></dc-import>
+  <dc-import name="Nav" active="quienes" hint-size="100%,90px"></dc-import>
 
   <!-- PORTADA -->
   <header class="nm int-hero" data-mod="hero">
@@ -26,7 +42,7 @@
         <h1>El laboratorio detrás de cada fórmula</h1>
         <p class="lead">Gastronomía, pastelería y negocio de hostelería, puestos en forma de producto.</p>
         <div class="actions">
-          <a class="btn" href="/contacto">Pedir muestras</a>
+          <a class="btn" href="/contacto?motivo=muestras">Pedir muestras</a>
           <a class="btn btn--ghost" href="#trayectoria">Nuestra trayectoria</a>
         </div>
       </div>
@@ -37,7 +53,7 @@
   <!-- ORIGEN: la tesis y los tres problemas que resolvemos -->
   <section class="nm section section--soft" data-mod="origen" aria-labelledby="t-origen">
     <div class="container qun-origen">
-      <h2 id="t-origen" class="qun-statement">No vendemos postres, diseñamos soluciones</h2>
+      <h2 id="t-origen" class="qun-statement">De la cocina al laboratorio</h2>
       <div class="stack">
         <p>Tratamos cada referencia como una fórmula: ingredientes de primera, proceso medido y un resultado que se repite, plato tras plato, temporada tras temporada. Antes de pensar en la receta, pensamos en el escandallo, en la ejecución en sala y en la merma.</p>
         <p class="qun-problems__head">Nacimos para resolver el postre que</p>
@@ -138,14 +154,14 @@
           <h2 id="t-cta">¿Te lo enseñamos en tu cocina?</h2>
           <p>Pide muestras o cuéntanos tu zona si quieres distribuir DSL.</p>
           <div class="actions">
-            <a class="btn btn--gold" href="/contacto">Pedir muestras</a>
-            <a class="btn btn--on-dark" href="/distribucion">Ser distribuidor</a>
+            <a class="btn btn--gold" href="/contacto?motivo=muestras">Pedir muestras</a>
+            <a class="btn btn--on-dark" href="/contacto?motivo=distribuidor">Ser distribuidor</a>
           </div>
         </div>
         <div class="int-cta__plates" aria-hidden="true">
-          <img src="assets/banda-manzana-card.jpg" alt="">
-          <img src="assets/torrija-clasica-card.jpg" alt="">
-          <img src="assets/fundadora-porcion-card.jpg" alt="">
+          <img src="assets/banda-manzana-card.jpg" alt="Banda de manzana">
+          <img src="assets/torrija-clasica-card.jpg" alt="Torrija clásica">
+          <img src="assets/fundadora-porcion-card.jpg" alt="Porción de Cheesin La Fundadora">
         </div>
       </div>
     </div>

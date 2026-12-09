@@ -1,16 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>El método · Dessert Solution Lab</title>
+<meta name="description" content="Precisión de laboratorio y sensibilidad de obrador: así diseñamos, abatimos y regeneramos cada postre de quinta gama para tu carta.">
+<link rel="canonical" href="https://dslspain.com/metodo">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Dessert Solution Lab">
+<meta property="og:title" content="El método · Dessert Solution Lab">
+<meta property="og:description" content="Precisión de laboratorio y sensibilidad de obrador: así diseñamos, abatimos y regeneramos cada postre de quinta gama para tu carta.">
+<meta property="og:url" content="https://dslspain.com/metodo">
+<meta property="og:image" content="https://dslspain.com/assets/og-dsl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#11130E">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="./site-mix.css">
 <link rel="stylesheet" href="./p-interior-n.css">
 <style>
@@ -58,8 +74,8 @@
   <section class="nm section section--tan" data-mod="quinta" aria-labelledby="t-quinta">
     <div class="container men-quinta">
       <div class="stack">
-        <h2 id="t-quinta" class="h-section">Alta cocina, lista para regenerar</h2>
-        <p>La quinta gama es producto de alta pastelería elaborado, cocinado y conservado en frío para regenerarse en segundos. Te damos el resultado de un obrador profesional, sin obrador, sin mermas y sin depender de manos expertas en cada turno.</p>
+        <h2 id="t-quinta" class="h-section">Alta pastelería, lista para regenerar</h2>
+        <p>La quinta gama es producto de alta pastelería elaborado, cocinado y conservado en frío para regenerarse en minutos. Te damos el resultado de un obrador profesional, sin obrador, sin mermas y sin depender de manos expertas en cada turno.</p>
       </div>
       <dl class="men-specs">
         <div><dt>Conservación</dt><dd>−18 °C</dd></div>
@@ -90,9 +106,9 @@
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px);margin-top:clamp(36px,5vw,56px)" data-princ>
         <sc-for list="{{ principios }}" as="m" hint-placeholder-count="3">
-          <div class="reveal" style="background:var(--ink);color:var(--cream);border-radius:32px;padding:clamp(28px,2.8vw,42px);display:flex;flex-direction:column;min-height:300px">
+          <div class="reveal" style="background:var(--ink);color:var(--cream);border-radius:32px;padding:clamp(28px,2.8vw,42px);display:flex;flex-direction:column">
             <span style="width:50px;height:50px;border-radius:999px;background:rgba(232,197,71,.16);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px">{{ m.icon }}</span>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;color:#7E8472;margin-top:auto">{{ m.num }}</div>
+            <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;color:#7E8472;margin-top:28px">{{ m.num }}</div>
             <h3 style="font-family:'Playfair Display',serif;font-weight:600;font-size:25px;margin-top:8px">{{ m.t }}</h3>
             <p style="font-size:14.5px;line-height:1.6;color:var(--muted);margin-top:10px">{{ m.d }}</p>
           </div>
@@ -104,12 +120,12 @@
   <!-- OBRADOR × LABORATORIO -->
   <section class="nm section" data-mod="obrador" aria-labelledby="t-obrador">
     <div class="container duo">
-      <div class="duo__media men-obrador__media"><img src="assets/portada-3.jpg" alt="Postres de Dessert Solution Lab sobre tablas de madera"></div>
+      <div class="duo__media men-obrador__media"><img src="assets/banda-manzana.jpg" alt="Banda de manzana de Dessert Solution Lab"></div>
       <div class="stack">
         <h2 id="t-obrador" class="h-section">Tradición de obrador, ejecución de laboratorio</h2>
         <p>Unimos el saber de la <strong>alta pastelería de obrador</strong> con capacidad productiva industrial. El resultado: producto de autor que se sirve igual en Madrid que en Málaga, hoy y dentro de seis meses.</p>
         <p class="men-triad">Tradición × Producción × Precisión</p>
-        <a class="btn btn--ghost" href="/contacto">Hablar con el equipo</a>
+        <a class="btn btn--ghost" href="/contacto?motivo=comercial">Hablar con el equipo</a>
       </div>
     </div>
   </section>
@@ -122,13 +138,13 @@
           <h2 id="t-cta">Lleva el método a tu carta</h2>
           <div class="actions">
             <a class="btn btn--gold" href="/formulas">Ver las fórmulas</a>
-            <a class="btn btn--on-dark" href="/contacto">Pedir muestras</a>
+            <a class="btn btn--on-dark" href="/contacto?motivo=muestras">Pedir muestras</a>
           </div>
         </div>
         <div class="int-cta__plates" aria-hidden="true">
-          <img src="assets/tatin-card.jpg" alt="">
-          <img src="assets/torrija-crema-card.jpg" alt="">
-          <img src="assets/milhojas-card.jpg" alt="">
+          <img src="assets/tatin-card.jpg" alt="Tatin de manzana">
+          <img src="assets/torrija-crema-card.jpg" alt="Torrija de brioche con crema">
+          <img src="assets/milhojas-card.jpg" alt="Milhojas caramelizado">
         </div>
       </div>
     </div>
@@ -150,7 +166,7 @@ class Component extends DCLogic {
       ],
       principios: [
         { num: 'R-01', icon: '✦', t: 'Rentabilidad medida', d: 'Cada fórmula nace con su escandallo. El margen no es una sorpresa: es un dato de partida.' },
-        { num: 'R-02', icon: '⏱', t: 'Ejecución mínima', d: 'Del congelador al plato en menos de 5 minutos, sin mermas ni dependencia de un pastelero en sala.' },
+        { num: 'R-02', icon: '⏱', t: 'Ejecución mínima', d: 'Del congelador al plato en menos de 5 minutos, sin mermas ni dependencia de un pastelero por turno.' },
         { num: 'R-03', icon: '◎', t: 'Constancia absoluta', d: 'El mismo producto en cada pedido y temporada. La regularidad que sostiene una carta.' },
       ],
     };

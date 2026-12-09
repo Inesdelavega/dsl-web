@@ -23,42 +23,74 @@
     </a>
     <div data-navlinks style="display:flex;align-items:center;gap:12px;margin-left:14px;margin-right:8px">
       <sc-for list="{{ links }}" as="l" hint-placeholder-count="5">
-        <a href="{{ l.href }}" style="{{ l.style }}" style-hover="background:rgba(253,234,196,0.1);color:var(--cream)">{{ l.label }}</a>
+        <a href="{{ l.href }}" aria-current="{{ l.current }}" style="{{ l.style }}" style-hover="background:rgba(253,234,196,0.1);color:var(--cream)">{{ l.label }}</a>
       </sc-for>
     </div>
-    <a href="/contacto" data-navcta style="margin-left:6px;font-size:13.5px;font-weight:600;color:var(--night-2);background:#E9D8A6;padding:11px 20px;border-radius:999px;text-decoration:none;white-space:nowrap" style-hover="background:var(--cream)">Pedir muestras</a>
-    <button data-navburger onClick="{{ toggleMenu }}" aria-label="Menú" style="display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;background:rgba(253,234,196,0.1);border:none;color:var(--cream);font-size:20px;cursor:pointer;margin-left:2px">≡</button>
+    <a href="/contacto?motivo=muestras" data-navcta style="margin-left:6px;font-size:13.5px;font-weight:600;color:var(--night-2);background:#E9D8A6;padding:11px 20px;border-radius:999px;text-decoration:none;white-space:nowrap" style-hover="background:var(--cream)">Pedir muestras</a>
+    <button data-navburger onClick="{{ toggleMenu }}" aria-label="Abrir menú" aria-expanded="{{ menuOpen }}" aria-controls="menu-movil" style="display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;background:rgba(253,234,196,0.1);border:none;color:var(--cream);font-size:20px;cursor:pointer;margin-left:2px">≡</button>
   </nav>
 
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:110;background:var(--night-2);display:flex;flex-direction:column;padding:22px clamp(20px,6vw,48px)">
+    <div id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú" onClick="{{ backdrop }}" style="position:fixed;inset:0;z-index:110;background:var(--night-2);display:flex;flex-direction:column;padding:22px clamp(20px,6vw,48px);overflow-y:auto;overscroll-behavior:contain">
       <div style="display:flex;align-items:center;justify-content:space-between">
         <a href="/" style="display:flex;align-items:center;gap:11px;text-decoration:none">
           <img src="assets/logo-dsl-cream.png" alt="Dessert Solution Lab" style="height:38px;width:auto;display:block">
           <span style="font-family:'Playfair Display',serif;font-weight:600;font-size:19px;letter-spacing:.005em;color:var(--cream);line-height:1.15;max-width:7.5em">Dessert Solution Lab</span>
         </a>
-        <button onClick="{{ closeMenu }}" style="width:46px;height:46px;border-radius:999px;background:rgba(253,234,196,0.1);border:none;color:#E9D8A6;font-size:26px;cursor:pointer;line-height:1">×</button>
+        <button data-navclose onClick="{{ closeMenu }}" aria-label="Cerrar menú" style="width:46px;height:46px;border-radius:999px;background:rgba(253,234,196,0.1);border:none;color:#E9D8A6;font-size:26px;cursor:pointer;line-height:1">×</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:4px;margin-top:36px">
+      <nav aria-label="Menú principal" style="display:flex;flex-direction:column;gap:2px;margin-top:28px">
         <sc-for list="{{ mlinks }}" as="l" hint-placeholder-count="6">
-          <a href="{{ l.href }}" onClick="{{ closeMenu }}" style="{{ l.mstyle }}">{{ l.label }}</a>
+          <a href="{{ l.href }}" onClick="{{ closeMenu }}" aria-current="{{ l.current }}" style="{{ l.mstyle }}">{{ l.label }}</a>
         </sc-for>
-      </div>
-      <a href="/contacto" onClick="{{ closeMenu }}" style="margin-top:auto;text-align:center;font-size:15.5px;font-weight:600;color:var(--night-2);background:#E9D8A6;padding:18px;border-radius:999px;text-decoration:none;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease">Pedir muestras</a>
+      </nav>
+      <a href="/contacto?motivo=muestras" onClick="{{ closeMenu }}" style="margin-top:auto;flex-shrink:0;text-align:center;font-size:15.5px;font-weight:600;color:var(--night-2);background:#E9D8A6;padding:18px;border-radius:999px;text-decoration:none;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease">Pedir muestras</a>
     </div>
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:120},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;formulas&quot;,&quot;cheesin&quot;,&quot;metodo&quot;,&quot;distribucion&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:120},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;formulas&quot;,&quot;cheesin&quot;,&quot;metodo&quot;,&quot;distribucion&quot;,&quot;quienes&quot;,&quot;contacto&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   state = { menuOpen: false };
+  componentDidMount() {
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.menuOpen) this.close(); };
+    document.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('keydown', this.onKey);
+    document.body.style.overflow = '';
+  }
+  open() {
+    document.body.style.overflow = 'hidden';
+    this.setState({ menuOpen: true }, () => {
+      const b = document.querySelector('[data-navclose]');
+      if (b) b.focus();
+    });
+  }
+  close() {
+    document.body.style.overflow = '';
+    this.setState({ menuOpen: false }, () => {
+      const b = document.querySelector('[data-navburger]');
+      if (b) b.focus();
+    });
+  }
   renderVals() {
-    const active = this.props.active || 'home';
+    const active = this.props.active || '';
     const items = [
       { key: 'cheesin', label: 'Cheesin', href: '/cheesin' },
       { key: 'formulas', label: 'Fórmulas', href: '/formulas' },
       { key: 'metodo', label: 'El Método', href: '/metodo' },
       { key: 'distribucion', label: 'Distribución', href: '/distribucion' },
+    ];
+    // Menú móvil: todas las páginas (las que en escritorio están en el pie también)
+    const mitems = [
+      { key: 'home', label: 'Inicio', href: '/' },
+      { key: 'formulas', label: 'Fórmulas', href: '/formulas' },
+      { key: 'cheesin', label: 'Cheesin', href: '/cheesin' },
+      { key: 'metodo', label: 'El Método', href: '/metodo' },
+      { key: 'distribucion', label: 'Distribución', href: '/distribucion' },
+      { key: 'quienes', label: 'Quiénes somos', href: '/quienes-somos' },
+      { key: 'contacto', label: 'Contacto', href: '/contacto' },
     ];
     const base = "font-size:14px;font-weight:500;text-decoration:none;padding:11px 20px;border-radius:999px;white-space:nowrap;transition:all .2s ease;";
     const links = items.map((i) => {
@@ -67,18 +99,22 @@ class Component extends DCLogic {
       let color = isC ? 'var(--gold)' : '#D8D2C2';
       let bg = 'transparent';
       if (on) { bg = isC ? 'rgba(232,197,71,0.16)' : 'rgba(253,234,196,0.16)'; color = isC ? 'var(--gold)' : 'var(--cream)'; }
-      return { ...i, style: base + `color:${color};background:${bg};` + (isC ? "font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:15px;" : '') };
+      return { ...i, current: on ? 'page' : undefined, style: base + `color:${color};background:${bg};` + (isC ? "font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:15px;" : '') };
     });
-    const mlinks = items.map((i) => {
+    const mlinks = mitems.map((i) => {
       const isC = i.key === 'cheesin';
       const on = i.key === active;
-      return { ...i, mstyle: `font-family:'Playfair Display',serif;${isC ? 'font-style:italic;' : ''}font-size:32px;font-weight:600;text-decoration:none;padding:12px 0;border-bottom:1px solid #333428;color:${isC ? 'var(--gold)' : (on ? 'var(--cream)' : '#D8D2C2')}` };
+      const color = isC ? 'var(--gold)' : (on ? 'var(--cream)' : '#D8D2C2');
+      const mark = on ? 'box-shadow:inset 3px 0 0 var(--gold);padding-left:16px;' : '';
+      return { ...i, current: on ? 'page' : undefined, mstyle: `font-family:'Playfair Display',serif;${isC ? 'font-style:italic;' : ''}font-size:clamp(24px,7vw,30px);font-weight:600;line-height:1.15;text-decoration:none;padding:11px 0;border-bottom:1px solid #333428;color:${color};${mark}` };
     });
     return {
       links, mlinks,
       menuOpen: this.state.menuOpen,
-      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
-      closeMenu: () => this.setState({ menuOpen: false }),
+      toggleMenu: () => (this.state.menuOpen ? this.close() : this.open()),
+      closeMenu: () => { document.body.style.overflow = ''; this.setState({ menuOpen: false }); },
+      // Tocar el fondo del panel (fuera de enlaces y botones) también cierra
+      backdrop: (e) => { if (e.target === e.currentTarget) this.close(); },
     };
   }
 }

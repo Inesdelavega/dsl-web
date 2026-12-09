@@ -1,16 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>Cheesin · Tartas de queso de quinta gama · DSL</title>
+<meta name="description" content="Cheesin: cuatro tartas de queso de quinta gama para hostelería. La Fundadora, La Dulzona, La Pistachona y La Argentina, en tres tamaños.">
+<link rel="canonical" href="https://dslspain.com/cheesin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Dessert Solution Lab">
+<meta property="og:title" content="Cheesin · Tartas de queso de quinta gama · DSL">
+<meta property="og:description" content="Cheesin: cuatro tartas de queso de quinta gama para hostelería. La Fundadora, La Dulzona, La Pistachona y La Argentina, en tres tamaños.">
+<meta property="og:url" content="https://dslspain.com/cheesin">
+<meta property="og:image" content="https://dslspain.com/assets/og-cheesin.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#11130E">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="./site-mix.css">
 <link rel="stylesheet" href="./p-cheesin-n.css">
 <style>
@@ -43,7 +59,7 @@
       <span style="font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.4em;text-transform:uppercase;color:#C9A24B;animation:rvUp .7s ease both">Aquí nada es casualidad</span>
       <h1 style="font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:var(--text-display);line-height:.95;letter-spacing:-.02em;color:var(--gold-deep);margin-top:18px;animation:rvUp .9s ease .06s both">Cuatro tartas<br class="lbw"> de queso</h1>
       <p style="font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:var(--text-display-s);line-height:1.05;color:var(--paper);margin-top:14px;animation:rvUp .9s ease .1s both">Lo difícil es elegir cuál.</p>
-      <p style="font-size:clamp(16px,1.5vw,21px);line-height:1.6;color:#E6E0D2;max-width:38em;margin-top:24px;animation:rvUp .9s ease .14s both">Textura que no se improvisa. Queso fresco D.O.P. O Cebreiro, Vainilla de Madagascar, Pistacho 100% natural y Dulce de leche artesanal de monjes cistercienses en Galicia. La rebeldía justa en cada bocado.</p>
+      <p style="font-size:clamp(16px,1.5vw,21px);line-height:1.6;color:#E6E0D2;max-width:38em;margin-top:24px;animation:rvUp .9s ease .14s both">Textura que no se improvisa. Queso fresco D.O.P. O Cebreiro, vainilla de Madagascar, chocolate blanco Valrhona, pistacho 100% natural y dulce de leche artesanal de monjes cistercienses en Galicia. La rebeldía justa en cada bocado.</p>
       <div data-hero-cta style="display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;animation:rvUp .9s ease .22s both">
         <a href="#tartas" style="font-size:15.5px;font-weight:600;color:var(--night);background:var(--gold-deep);padding:17px 34px;border-radius:999px;text-decoration:none;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease" style-hover="background:var(--gold)">Descubrir las tartas</a>
         <a href="/distribucion" style="font-size:15.5px;font-weight:600;color:var(--paper);border:1.5px solid #3A3526;padding:17px 34px;border-radius:999px;text-decoration:none;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease" style-hover="border-color:var(--gold-deep)">Dónde encontrarla</a>
@@ -76,16 +92,16 @@
       <!-- ░ LAS CUATRO TARTAS — ACORDEÓN HORIZONTAL ░ -->
       <div style="display:flex;gap:12px;margin-top:clamp(34px,4vw,52px);height:min(74vh,640px)" data-p2>
         <sc-for list="{{ panelsB }}" as="p" hint-placeholder-count="4">
-          <div onClick="{{ p.on }}" style="{{ p.panelStyle }}">
+          <div id="{{ p.panelId }}" onClick="{{ p.on }}" style="{{ p.panelStyle }}">
             <img src="{{ p.img }}" alt="{{ p.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease">
             <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,19,14,.05) 0%,rgba(17,19,14,.1) 30%,rgba(17,19,14,.7) 58%,rgba(17,19,14,.96) 100%)"></div>
             <div style="position:absolute;top:0;left:0;width:100%;height:4px;background:{{ p.color }}"></div>
             <sc-if value="{{ p.collapsed }}" hint-placeholder-val="{{ false }}">
-              <div data-pcollapsed style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;padding:26px 0">
+              <button type="button" data-pcollapsed aria-expanded="false" aria-controls="{{ p.panelId }}" aria-label="{{ p.name }}: saber más" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;padding:26px 0;background:none;border:0;margin:0;width:100%;cursor:pointer;font:inherit;color:inherit">
                 <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(20px,1.9vw,26px);color:var(--paper);white-space:nowrap;letter-spacing:.01em">{{ p.name }}</span>
                 <span data-pdot style="width:10px;height:10px;border-radius:50%;background:{{ p.color }}"></span>
                 <span data-pmore>Saber más<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span>
-              </div>
+              </button>
             </sc-if>
             <sc-if value="{{ p.active }}" hint-placeholder-val="{{ true }}">
               <div data-pactive style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,2.6vw,40px)">
@@ -93,7 +109,7 @@
                   <span style="display:inline-block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(17,19,14,.72);border:1px solid rgba(212,175,55,.45);padding:7px 14px;border-radius:999px;margin-bottom:16px">{{ p.ingrediente }}</span>
                   <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:clamp(34px,4vw,60px);line-height:.98;letter-spacing:-.02em;color:var(--paper)">{{ p.name }}</h3>
                   <p style="font-size:15px;line-height:1.6;color:#E6E0D2;margin-top:12px">{{ p.descripcion }}</p>
-                  <a href="/contacto" style="display:inline-block;margin-top:22px;font-size:15.5px;font-weight:600;color:var(--night);background:var(--gold-deep);padding:17px 34px;border-radius:999px;text-decoration:none;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease" style-hover="background:var(--gold)">Pedir muestra</a>
+                  <a href="/contacto?motivo=muestras&producto={{ p.slug }}" style="display:inline-block;margin-top:22px;font-size:15.5px;font-weight:600;color:var(--night);background:var(--gold-deep);padding:17px 34px;border-radius:999px;text-decoration:none;line-height:1.3;transition:background-color .24s ease,color .24s ease,border-color .24s ease" style-hover="background:var(--gold)">Pedir muestra</a>
                 </div>
               </div>
             </sc-if>
@@ -112,7 +128,9 @@
           <thead><tr><td></td><th scope="col">Grande</th><th scope="col">Midi</th><th scope="col">Mini</th></tr></thead>
           <tbody>
             <tr><th scope="row">Peso</th><td>2,2 kg</td><td>350 g</td><td>150 g</td></tr>
+
             <tr><th scope="row">Porciones</th><td>12–14</td><td>2–3</td><td>Individual</td></tr>
+
             <tr><th scope="row">Presentación</th><td>25 cm de diámetro</td><td>Caja de 40 uds</td><td>Caja de 18 uds</td></tr>
             <tr><th scope="row">Palet</th><td>192 uds</td><td>130 cajas</td><td>90 cajas</td></tr>
             <tr><th scope="row">Pensada para</th><td>Alta rotación y coste por ración</td><td>Cartas dinámicas y pruebas de producto</td><td>Cero merma en baja rotación</td></tr>
@@ -132,7 +150,7 @@
           <h2 id="t-cta">Pruébala en tu cocina</h2>
           <p>Cuéntanos quién eres y te enviamos muestras de las cuatro tartas.</p>
           <div class="actions">
-            <a class="btn btn--night" href="/contacto">Pedir muestras</a>
+            <a class="btn btn--night" href="/contacto?motivo=muestras&producto=cheesin">Pedir muestras</a>
             <a class="btn btn--line-dark" href="/formulas">Ver las seis fórmulas</a>
           </div>
         </div>
@@ -166,8 +184,16 @@ class Component extends DCLogic {
     const idx = (i) => '0' + (i + 1);
     const panelsB = base.map((t, i) => ({
       ...t, idx: idx(i), active: i === a, collapsed: i !== a,
-      on: () => this.setState({ active: i }),
-      panelStyle: `position:relative;overflow:hidden;border-radius:28px;cursor:pointer;flex:${i === a ? '3.4' : '1'};min-width:0;transition:flex .6s cubic-bezier(.4,0,.2,1);border:1px solid ${i === a ? t.color : '#2E3020'}`,
+      panelId: 'tarta-' + (i + 1),
+      slug: t.name.toLowerCase().replace(/\s+/g, '-'),
+      on: () => this.setState({ active: i }, () => {
+        // En móvil las tartas se apilan: llevar la que se abre a la vista, bajo la cabecera fija
+        if (!window.matchMedia('(max-width: 920px)').matches) return;
+        const el = document.getElementById('tarta-' + (i + 1));
+        const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }));
+      }),
+      panelStyle: `position:relative;overflow:hidden;border-radius:28px;cursor:pointer;scroll-margin-top:96px;flex:${i === a ? '3.4' : '1'};min-width:0;transition:flex .6s cubic-bezier(.4,0,.2,1);border:1px solid ${i === a ? t.color : '#2E3020'}`,
     }));
     return { tabs, cur: { ...c, alt: c.name + ', porción', altWhole: c.name + ', entera' }, panelsB };
   }
