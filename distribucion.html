@@ -27,7 +27,7 @@
         <p class="lead">Una red en frío que mantiene la cadena intacta, del obrador a tu cámara.</p>
         <div class="actions">
           <a class="btn" href="#zonas">Ver zonas activas</a>
-          <a class="btn btn--ghost" href="Contacto.dc.html">Quiero ser distribuidor</a>
+          <a class="btn btn--ghost" href="/contacto">Quiero ser distribuidor</a>
         </div>
       </div>
       <figure class="din-hero__media">
@@ -104,7 +104,7 @@
         <div class="stack">
           <h2 id="t-red">¿Quieres distribuir DSL en tu zona?</h2>
           <p>Cuéntanos tu volumen y zona, y estudiamos la incorporación.</p>
-          <a class="btn btn--gold" href="Contacto.dc.html">Quiero ser distribuidor</a>
+          <a class="btn btn--gold" href="/contacto">Quiero ser distribuidor</a>
         </div>
         <div class="din-join__list">
           <p class="din-join__head">Buscamos distribuidores con</p>
@@ -190,7 +190,7 @@ class Component extends DCLogic {
     const on = new Set(CON_DISTRIBUCION);
     const sel = PROVINCIAS.find((p) => p.id === this.state.sel);
     const selIsOn = !!sel && on.has(sel.id);
-    const href = (motivo, p) => 'Contacto.dc.html?motivo=' + motivo + '&provincia=' + encodeURIComponent(p.n) + '&ccaa=' + encodeURIComponent(p.c);
+    const href = (motivo, p) => '/contacto?motivo=' + motivo + '&provincia=' + encodeURIComponent(p.n) + '&ccaa=' + encodeURIComponent(p.c);
     return {
       provincias: PROVINCIAS.map((p) => ({
         id: p.id, n: p.n, d: p.d,
@@ -207,7 +207,7 @@ class Component extends DCLogic {
       selOn: selIsOn,
       selOff: !!sel && !selIsOn,
       selName: sel ? sel.n : '',
-      selHref: sel ? href(selIsOn ? 'comercial' : 'distribuidor', sel) : 'Contacto.dc.html',
+      selHref: sel ? href(selIsOn ? 'comercial' : 'distribuidor', sel) : '/contacto',
       logistica: [
         { n: '−18°', t: 'Congelado constante', d: 'Transporte y almacenaje en frío sin rupturas de cadena.' },
         { n: '192', t: 'Uds por palet', d: 'Optimizado para distribución y coste por unidad.' },
