@@ -210,9 +210,9 @@ body { background: var(--color-paper); }
 .con-checks legend { padding: 0; margin-bottom: var(--space-xs); font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
 .con-checks__list { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
 .con-check { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
-.con-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.con-check span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); border: 1.5px solid var(--color-rule); background: var(--color-paper); font-size: var(--text-sm); color: var(--color-ink); transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.con-check:hover span { border-color: var(--color-accent); }
+.con-check input, .field .con-check input { all: unset; position: absolute; inset: 0; width: 1px; height: 1px; min-height: 0; padding: 0; margin: 0; border: 0; box-shadow: none; opacity: 0; clip-path: inset(50%); overflow: hidden; }
+.con-check > span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); border: 1.5px solid var(--color-rule); background: var(--color-paper); font-size: var(--text-sm); color: var(--color-ink); transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.con-check:hover > span { border-color: var(--color-accent); }
 .con-check input:checked + span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-night-ink); }
 .con-check input:checked + span::before { content: "✓"; margin-right: 6px; font-weight: 700; }
 .con-check input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
