@@ -146,8 +146,9 @@ class Component extends DCLogic {
     try {
       const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(body),
+        // FormData (sin cabecera JSON) evita la consulta CORS previa, que Web3Forms rechaza
+        headers: { Accept: 'application/json' },
+        body: (() => { const fd = new FormData(); Object.keys(body).forEach((k) => fd.append(k.normalize('NFD').replace(/[\u0300-\u036f]/g, ''), body[k])); return fd; })(),
         signal: ctrl ? ctrl.signal : undefined,
       });
       const j = await r.json().catch(() => ({}));
